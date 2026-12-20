@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#050b08">
+<meta name="theme-color" content="#070b1f">
 <meta name="description" content="BD Live TV — বাংলাদেশি ও জনপ্রিয় আন্তর্জাতিক টিভি চ্যানেল লাইভ দেখুন। সংবাদ, খেলা, সিনেমা, গান, বাচ্চাদের ও ধর্মীয় চ্যানেল এক জায়গায়।">
 <meta property="og:title" content="BD Live TV — বাংলাদেশি লাইভ টিভি">
 <meta property="og:description" content="বাংলাদেশি ও জনপ্রিয় আন্তর্জাতিক টিভি চ্যানেল লাইভ দেখুন — সংবাদ, খেলা, সিনেমা, গান ও আরও অনেক।">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23006a4e'/%3E%3Ccircle cx='36' cy='32' r='15' fill='%23f42a41'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23070b1f'/%3E%3Crect x='4' y='4' width='56' height='56' rx='12' fill='url(%23g)'/%3E%3Cpath d='M26 20l18 12-18 12z' fill='white'/%3E%3Ccircle cx='48' cy='16' r='6' fill='%23fb2c5d'/%3E%3C/svg%3E">
 <title>BD Live TV — বাংলাদেশি লাইভ টিভি</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js"></script>
 <style>
 :root{
@@ -162,6 +162,236 @@ footer p{margin:0;padding-top:.4rem}
   button:active{transform:none}
   html{scroll-behavior:auto}
 }
+
+/* ===== premium navy / cyan / violet theme ===== */
+:root{
+  --bg:#070b1f; --bg-2:#0b1230; --surface:#101838; --surface-2:#18224d; --surface-3:#232f63;
+  --text:#eef2ff; --dim:#aab6e8; --faint:#7c89c4; --border:#33428a; --border-soft:#232f63;
+  --accent:#22d3ee; --accent-deep:#4f46e5; --live:#fb2c5d; --live-deep:#d8114a; --star:#fbbf24;
+}
+body{
+  background:
+    radial-gradient(90% 50% at 15% -10%, rgba(34,211,238,.22), transparent 60%),
+    radial-gradient(80% 45% at 105% 0%, rgba(139,92,246,.26), transparent 62%),
+    radial-gradient(60% 30% at 50% 110%, rgba(79,70,229,.18), transparent 65%),
+    linear-gradient(180deg,var(--bg-2),var(--bg) 380px);
+  background-attachment:fixed;
+}
+::selection{background:#4f46e5;color:#fff}
+header.site{flex-wrap:wrap}
+.logo-mark{
+  background:linear-gradient(135deg,#22d3ee,#6366f1 55%,#a855f7);
+  box-shadow:0 8px 22px rgba(99,102,241,.55),0 0 0 1px rgba(148,197,255,.35) inset;
+}
+.logo-mark::before{
+  content:"";position:absolute;top:50%;left:54%;transform:translate(-50%,-50%);
+  border-left:.72rem solid #fff;border-top:.46rem solid transparent;border-bottom:.46rem solid transparent;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));
+}
+.logo-mark::after{top:.42rem;left:auto;right:.42rem;width:.55rem;height:.55rem;transform:none;box-shadow:0 0 10px rgba(251,44,93,.95)}
+.site-title{
+  font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:1.42rem;font-weight:800;
+  background:linear-gradient(92deg,#e0f7ff,#67e8f9 35%,#a5b4fc 68%,#e9d5ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.site-title .bn{color:var(--dim);-webkit-text-fill-color:var(--dim)}
+.head-actions{margin-left:auto;display:flex;gap:.5rem;flex:none}
+.head-live,.head-admin{
+  display:flex;align-items:center;gap:.45rem;border:1px solid rgba(103,232,249,.32);
+  background:linear-gradient(160deg,rgba(35,47,99,.72),rgba(16,24,56,.72));
+  color:var(--text);border-radius:999px;padding:.52rem .95rem;font-weight:700;font-size:.92rem;
+  backdrop-filter:blur(10px);box-shadow:0 6px 18px rgba(2,6,23,.45);
+}
+.head-live:hover,.head-admin:hover{border-color:rgba(103,232,249,.65)}
+.head-admin svg{color:#67e8f9}
+@media(max-width:560px){
+  .logo-mark{width:2.3rem;height:2.3rem;border-radius:.7rem}
+  .site-title{font-size:1.18rem}
+  .head-live,.head-admin{padding:.48rem .7rem;font-size:.86rem}
+}
+.sticky{background:rgba(7,11,31,.88)}
+.player-frame{
+  border-radius:1.25rem;
+  box-shadow:0 28px 70px rgba(2,6,23,.75),0 0 0 1px rgba(103,232,249,.28),0 0 54px rgba(99,102,241,.38),0 0 110px rgba(168,85,247,.18);
+}
+.live-badge,.now-badge{
+  background:linear-gradient(135deg,#ff4d6d,#d8114a);
+  box-shadow:0 0 16px rgba(251,44,93,.85),0 4px 14px rgba(251,44,93,.5);
+}
+.overlay-loading{background:radial-gradient(80% 80% at 50% 40%,rgba(79,70,229,.45),rgba(3,6,20,.9))}
+.spinner{border-top-color:#22d3ee}
+.progress>div{background:linear-gradient(90deg,#22d3ee,#a855f7)}
+.btn-accent,.unmute{background:linear-gradient(135deg,#0891b2,#4f46e5 60%,#9333ea);box-shadow:0 8px 22px rgba(99,102,241,.5)}
+.btn-accent:hover{box-shadow:0 10px 26px rgba(124,58,237,.6)}
+.tap-overlay{background:radial-gradient(80% 80% at 50% 40%,rgba(79,70,229,.5),rgba(3,6,20,.8))}
+.tap-circle{background:linear-gradient(135deg,#ff4d6d,#d8114a);box-shadow:0 14px 38px rgba(251,44,93,.65),0 0 34px rgba(251,44,93,.45)}
+.bg-btn{
+  border:1px solid rgba(103,232,249,.22);
+  background:linear-gradient(160deg,rgba(35,47,99,.6),rgba(16,24,56,.75));
+  backdrop-filter:blur(10px);
+}
+.bg-btn:hover{border-color:rgba(103,232,249,.5)}
+.bg-btn.on{background:linear-gradient(135deg,#0891b2,#4f46e5 60%,#9333ea);border-color:rgba(103,232,249,.55);box-shadow:0 8px 20px rgba(99,102,241,.5)}
+.bg-btn.on .dot{background:#67e8f9}
+.now{
+  background:linear-gradient(150deg,rgba(49,46,129,.62),rgba(16,24,56,.88));
+  border:1px solid rgba(129,140,248,.35);backdrop-filter:blur(12px);
+  box-shadow:0 14px 34px rgba(2,6,23,.5),0 0 26px rgba(99,102,241,.22);
+}
+.now-name{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:1.22rem}
+.icon-btn{border-color:rgba(129,140,248,.35);background:rgba(35,47,99,.65)}
+.search input{
+  background:linear-gradient(160deg,rgba(35,47,99,.55),rgba(16,24,56,.88));
+  border:1px solid rgba(129,140,248,.35);backdrop-filter:blur(10px);
+}
+.search input:focus{border-color:#22d3ee;box-shadow:0 0 0 3px rgba(34,211,238,.22),0 0 24px rgba(34,211,238,.25)}
+.chip{
+  border:1px solid rgba(129,140,248,.3);
+  background:linear-gradient(160deg,rgba(35,47,99,.55),rgba(16,24,56,.8));
+  backdrop-filter:blur(8px);
+}
+.chip:hover{border-color:rgba(103,232,249,.55)}
+.chip.active{background:linear-gradient(135deg,#0891b2,#4f46e5 60%,#9333ea);border-color:rgba(103,232,249,.6);box-shadow:0 8px 22px rgba(99,102,241,.55)}
+.chip .count{background:rgba(11,18,48,.75);color:#a5b4fc}
+.tile{
+  background:linear-gradient(165deg,rgba(35,47,99,.62),rgba(13,20,48,.92) 72%);
+  border:1px solid rgba(129,140,248,.28);backdrop-filter:blur(8px);
+  box-shadow:0 10px 24px rgba(2,6,23,.45);
+  transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;
+}
+.tile:hover{border-color:rgba(103,232,249,.6);transform:translateY(-2px);box-shadow:0 16px 32px rgba(2,6,23,.55),0 0 22px rgba(34,211,238,.18)}
+.tile.active{
+  background:linear-gradient(150deg,#0e7490,#4f46e5 58%,#9333ea);
+  border-color:rgba(103,232,249,.7);
+  box-shadow:0 14px 34px rgba(99,102,241,.55),0 0 30px rgba(168,85,247,.35);
+}
+.tile-logo{box-shadow:0 6px 16px rgba(2,6,23,.5)}
+.tile-initials{background:linear-gradient(135deg,#312e81,#155e75);color:#a5f3fc}
+.tag{background:rgba(11,18,48,.72);color:#a5b4fc}
+.tag.live{background:linear-gradient(135deg,#ff4d6d,#d8114a);color:#fff;box-shadow:0 0 12px rgba(251,44,93,.75)}
+.empty{background:linear-gradient(160deg,rgba(35,47,99,.55),rgba(16,24,56,.88));border-color:rgba(129,140,248,.35)}
+.more-btn{border-color:rgba(129,140,248,.35);background:linear-gradient(160deg,rgba(35,47,99,.6),rgba(16,24,56,.8))}
+.more-btn:hover{border-color:rgba(103,232,249,.55)}
+
+/* ===== admin panel ===== */
+.admin-overlay{
+  position:fixed;inset:0;z-index:100;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:radial-gradient(90% 55% at 15% -10%,rgba(34,211,238,.2),transparent 60%),
+    radial-gradient(80% 50% at 105% 0%,rgba(168,85,247,.24),transparent 62%),
+    rgba(4,7,24,.96);
+  backdrop-filter:blur(12px);
+  padding:1rem .75rem calc(1.5rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+.admin-panel{max-width:62rem;margin:0 auto}
+.admin-lock-card{
+  max-width:27rem;margin:6vh auto 0;border-radius:1.4rem;padding:1.6rem 1.4rem;
+  background:linear-gradient(165deg,rgba(49,46,129,.72),rgba(13,20,48,.95) 75%);
+  border:1px solid rgba(129,140,248,.45);
+  box-shadow:0 30px 70px rgba(2,6,23,.7),0 0 44px rgba(99,102,241,.35);
+}
+.admin-lock-icon{
+  width:3.6rem;height:3.6rem;margin:0 auto .8rem;border-radius:1.1rem;
+  display:flex;align-items:center;justify-content:center;color:#fff;
+  background:linear-gradient(135deg,#0891b2,#4f46e5 60%,#9333ea);
+  box-shadow:0 12px 28px rgba(99,102,241,.55),0 0 26px rgba(168,85,247,.35);
+}
+.admin-title{margin:0;text-align:center;font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:1.5rem;font-weight:800}
+.admin-sub{margin:.35rem 0 1.1rem;text-align:center;color:var(--dim);font-size:.94rem;line-height:1.5rem}
+.admin-field{display:block;margin-bottom:.85rem}
+.admin-field>span{display:block;margin-bottom:.35rem;font-size:.9rem;font-weight:600;color:var(--dim)}
+.admin-field input,.admin-field select,.admin-field textarea{
+  width:100%;border-radius:.8rem;padding:.75rem .9rem;font:inherit;font-size:1rem;color:var(--text);
+  background:rgba(7,11,31,.72);border:1px solid rgba(129,140,248,.4);outline:none;
+}
+.admin-field textarea{min-height:5.2rem;resize:vertical;line-height:1.45rem}
+.admin-field input:focus,.admin-field select:focus,.admin-field textarea:focus{
+  border-color:#22d3ee;box-shadow:0 0 0 3px rgba(34,211,238,.22);
+}
+.admin-field select option{background:#101838;color:var(--text)}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:4.6rem}
+.pw-toggle{
+  position:absolute;top:50%;right:.35rem;transform:translateY(-50%);min-height:2.2rem;
+  border:0;border-radius:.6rem;background:rgba(35,47,99,.85);color:#a5f3fc;
+  padding:.3rem .6rem;font-size:.84rem;font-weight:700;
+}
+.pw-toggle:active{transform:translateY(-50%) scale(.97)}
+.admin-primary{
+  width:100%;border:0;border-radius:999px;padding:.8rem 1.2rem;font-weight:800;font-size:1.02rem;color:#fff;
+  background:linear-gradient(135deg,#0891b2,#4f46e5 60%,#9333ea);
+  box-shadow:0 10px 26px rgba(99,102,241,.55);
+}
+.admin-primary:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
+.admin-ghost{
+  border:1px solid rgba(129,140,248,.45);background:rgba(35,47,99,.55);color:var(--text);
+  border-radius:999px;padding:.55rem 1.05rem;font-weight:700;font-size:.92rem;
+}
+.admin-ghost:hover{border-color:rgba(103,232,249,.6)}
+.admin-ghost.danger{border-color:rgba(251,44,93,.55);color:#fda4af}
+.admin-ghost.small{padding:.38rem .75rem;font-size:.86rem;min-height:2.3rem}
+.admin-linkrow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;margin-top:1rem}
+.admin-textbtn{border:0;background:none;color:#67e8f9;font-weight:700;font-size:.92rem;padding:.4rem .2rem;min-height:2.3rem}
+.admin-error{margin:.2rem 0 .8rem;color:#fda4af;font-weight:600;font-size:.94rem;line-height:1.45rem}
+.admin-note{margin:.9rem 0 0;color:var(--faint);font-size:.84rem;line-height:1.4rem;text-align:center}
+.admin-warn{
+  border:1px solid rgba(251,44,93,.5);background:rgba(136,19,55,.32);border-radius:1rem;
+  padding:.9rem 1rem;color:#ffe4e6;font-size:.94rem;line-height:1.55rem;margin-bottom:1rem;
+}
+.admin-head{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin-bottom:1rem;
+  border-radius:1.3rem;padding:1rem 1.1rem;
+  background:linear-gradient(150deg,rgba(49,46,129,.66),rgba(13,20,48,.92));
+  border:1px solid rgba(129,140,248,.42);box-shadow:0 20px 44px rgba(2,6,23,.55),0 0 34px rgba(99,102,241,.28);
+}
+.admin-head h2{margin:0;font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:1.45rem;font-weight:800}
+.admin-head p{margin:.15rem 0 0;color:var(--dim);font-size:.9rem;line-height:1.4rem}
+.admin-head-actions{margin-left:auto;display:flex;flex-wrap:wrap;gap:.5rem}
+.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;margin-bottom:1rem}
+@media(min-width:640px){.admin-stats{grid-template-columns:repeat(6,1fr)}}
+.admin-stat{
+  border-radius:1rem;padding:.8rem .6rem;text-align:center;
+  background:linear-gradient(165deg,rgba(35,47,99,.68),rgba(13,20,48,.92));
+  border:1px solid rgba(129,140,248,.34);
+}
+.admin-stat b{display:block;font-size:1.35rem;line-height:1.6rem;color:#a5f3fc}
+.admin-stat span{font-size:.82rem;color:var(--dim);font-weight:600}
+.admin-card{
+  border-radius:1.3rem;padding:1.1rem;margin-bottom:1rem;
+  background:linear-gradient(165deg,rgba(35,47,99,.55),rgba(13,20,48,.94) 78%);
+  border:1px solid rgba(129,140,248,.36);box-shadow:0 18px 40px rgba(2,6,23,.5);
+}
+.admin-card h3{margin:0 0 .85rem;font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:1.18rem;font-weight:800}
+.admin-tools{display:grid;gap:.65rem;margin-bottom:.9rem}
+@media(min-width:640px){.admin-tools{grid-template-columns:1fr 11rem 11rem}}
+.admin-tools .admin-field{margin:0}
+.admin-msg{margin:0 0 .9rem;color:#6ee7b7;font-weight:600;font-size:.94rem;line-height:1.5rem}
+.admin-list{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.admin-row{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .8rem;border-radius:1rem;padding:.75rem .85rem;
+  background:rgba(7,11,31,.55);border:1px solid rgba(129,140,248,.26);
+}
+.admin-row.off{opacity:.62}
+.admin-row-main{min-width:0;flex:1 1 12rem}
+.admin-row-name{margin:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admin-row-meta{margin:.1rem 0 0;font-size:.85rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admin-badges{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.4rem}
+.admin-badge{border-radius:.4rem;padding:.1rem .5rem;font-size:.74rem;font-weight:700;background:rgba(35,47,99,.9);color:#a5b4fc}
+.admin-badge.live{background:linear-gradient(135deg,#ff4d6d,#d8114a);color:#fff;box-shadow:0 0 10px rgba(251,44,93,.7)}
+.admin-badge.feat{background:rgba(120,53,15,.75);color:#fcd34d}
+.admin-badge.offb{background:rgba(51,65,85,.9);color:#cbd5e1}
+.admin-row-actions{display:flex;flex-wrap:wrap;gap:.4rem}
+.admin-form-grid{display:grid;gap:0 1rem}
+@media(min-width:640px){.admin-form-grid{grid-template-columns:1fr 1fr}.admin-form-grid .wide{grid-column:1/-1}}
+.toggle-btn{
+  display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;padding:.55rem 1rem;font-weight:700;
+  border:1px solid rgba(129,140,248,.45);background:rgba(35,47,99,.55);color:var(--dim);
+}
+.toggle-btn .dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--faint)}
+.toggle-btn[aria-pressed="true"]{color:#fff;background:linear-gradient(135deg,#b45309,#92400e);border-color:rgba(251,191,36,.6)}
+.toggle-btn[aria-pressed="true"] .dot{background:#fbbf24;box-shadow:0 0 10px rgba(251,191,36,.9)}
+.admin-form-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.4rem}
+.admin-form-actions .admin-primary{width:auto;flex:1 1 12rem}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -171,7 +401,13 @@ footer p{margin:0;padding-top:.4rem}
     <p class="site-title">BD Live TV<span class="bn">বাংলাদেশি লাইভ টিভি</span></p>
     <p class="site-sub"><span class="live-dot" aria-hidden="true"></span><span id="headCounts">চ্যানেল লোড হচ্ছে…</span></p>
   </div>
-  <button type="button" class="head-live" id="headLiveBtn"><span class="live-dot" aria-hidden="true"></span>চলমান</button>
+  <div class="head-actions">
+    <button type="button" class="head-live" id="headLiveBtn"><span class="live-dot" aria-hidden="true"></span>চলমান</button>
+    <button type="button" class="head-admin" id="adminBtn" aria-haspopup="dialog">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      অ্যাডমিন
+    </button>
+  </div>
 </header>
 
 <div class="sticky">
@@ -260,6 +496,72 @@ footer p{margin:0;padding-top:.4rem}
   </footer>
 </main>
 
+<div class="admin-overlay" id="adminOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="adminLockTitle">
+  <div class="admin-panel">
+    <div class="admin-lock-card" id="adminLock">
+      <div class="admin-lock-icon" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor" stroke="none"/></svg>
+      </div>
+      <h2 class="admin-title" id="adminLockTitle">অ্যাডমিন প্যানেল</h2>
+
+      <form id="adminSetForm" hidden>
+        <p class="admin-sub">প্রথমবারের জন্য নিজের অ্যাডমিন পাসওয়ার্ড তৈরি করুন। কমপক্ষে ৬ অক্ষর দিন — এই পাসওয়ার্ড দিয়েই পরে লগইন করতে হবে।</p>
+        <label class="admin-field"><span>নতুন পাসওয়ার্ড</span>
+          <span class="pw-wrap"><input type="password" id="setPw1" aria-label="নতুন পাসওয়ার্ড" autocomplete="new-password" minlength="6" required>
+          <button type="button" class="pw-toggle" data-toggle-pw="setPw1">দেখান</button></span>
+        </label>
+        <label class="admin-field"><span>পাসওয়ার্ড আবার লিখুন</span>
+          <span class="pw-wrap"><input type="password" id="setPw2" aria-label="পাসওয়ার্ড আবার লিখুন" autocomplete="new-password" minlength="6" required>
+          <button type="button" class="pw-toggle" data-toggle-pw="setPw2">দেখান</button></span>
+        </label>
+        <p class="admin-error" id="setPwError" role="alert" hidden></p>
+        <button type="submit" class="admin-primary">পাসওয়ার্ড তৈরি করে ঢুকুন</button>
+      </form>
+
+      <form id="adminLoginForm" hidden>
+        <p class="admin-sub">অ্যাডমিন পাসওয়ার্ড দিয়ে লগইন করুন।</p>
+        <label class="admin-field"><span>পাসওয়ার্ড</span>
+          <span class="pw-wrap"><input type="password" id="loginPw" aria-label="অ্যাডমিন পাসওয়ার্ড" autocomplete="current-password" required>
+          <button type="button" class="pw-toggle" data-toggle-pw="loginPw">দেখান</button></span>
+        </label>
+        <p class="admin-error" id="loginError" role="alert" hidden></p>
+        <button type="submit" class="admin-primary" id="loginSubmit">লগইন করুন</button>
+        <div class="admin-linkrow">
+          <button type="button" class="admin-textbtn" id="forgotBtn">পাসওয়ার্ড ভুলে গেছেন?</button>
+          <button type="button" class="admin-textbtn" id="adminCloseBtn1">বন্ধ করুন</button>
+        </div>
+      </form>
+
+      <div id="adminResetView" hidden>
+        <p class="admin-sub">পাসওয়ার্ড রিসেট</p>
+        <div class="admin-warn">
+          রিসেট করলে এই ব্রাউজারে সেভ করা <b>অ্যাডমিন পাসওয়ার্ড</b> এবং <b>সব অ্যাডমিন পরিবর্তন</b>
+          (যোগ/সম্পাদনা/মুছে ফেলা/বন্ধ করা চ্যানেল) মুছে যাবে এবং চ্যানেল তালিকা আগের মতো হয়ে যাবে।
+          প্রিয় তালিকা মুছবে না। এই কাজ ফেরানো যাবে না।
+        </div>
+        <p style="margin:0 0 1rem">
+          <button type="button" class="toggle-btn" id="resetConfirmToggle" aria-pressed="false">
+            <span class="dot" aria-hidden="true"></span>আমি বুঝেছি, সব মুছে রিসেট করতে চাই
+          </button>
+        </p>
+        <button type="button" class="admin-primary" id="resetBtn" disabled>হ্যাঁ, সব মুছে রিসেট করুন</button>
+        <div class="admin-linkrow">
+          <button type="button" class="admin-textbtn" id="backToLoginBtn">← লগইনে ফিরুন</button>
+          <button type="button" class="admin-textbtn" id="adminCloseBtn2">বন্ধ করুন</button>
+        </div>
+      </div>
+
+      <p class="admin-note" id="adminLockNote">অ্যাডমিন পরিবর্তন শুধু এই ব্রাউজার/ডিভাইসেই সেভ থাকে — অন্য দর্শকের কাছে যাবে না।</p>
+      <div class="admin-linkrow" id="adminSetCloseRow" hidden>
+        <span></span>
+        <button type="button" class="admin-textbtn" id="adminCloseBtn3">বন্ধ করুন</button>
+      </div>
+    </div>
+
+    <div id="adminDash"></div>
+  </div>
+</div>
+
 <script>
 "use strict";
 /* BD Live TV — public version. IP/HLS streams only (no YouTube).
@@ -291,6 +593,7 @@ function esc(s) {
 }
 function storeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function storeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
+function storeRemove(k) { try { localStorage.removeItem(k); } catch (e) { /* private mode */ } }
 function isBdHost(url) {
   try {
     var h = new URL(url).hostname.toLowerCase();
@@ -299,20 +602,93 @@ function isBdHost(url) {
 }
 
 /* RAW rows: [key, name, nameBn, category, logoUrl, streamUrls, working, speedMs, featured, sort] */
-var channels = RAW.map(function (r) {
+var baseChannels = RAW.map(function (r) {
   return {
     key: r[0], name: r[1], nameBn: r[2] || "", category: r[3],
     logoUrl: r[4] || "", streamUrls: r[5] || [],
-    working: r[6] === 1, speedMs: r[7], featured: r[8] === 1, sort: r[9] || 0
+    working: r[6] === 1, speedMs: r[7], featured: r[8] === 1, sort: r[9] || 0,
+    enabled: true
   };
-}).sort(function (a, b) {
-  return (Number(b.working) - Number(a.working)) ||
-    (Number(b.featured) - Number(a.featured)) ||
-    (a.sort - b.sort) || a.name.localeCompare(b.name);
 });
+
+/* Admin changes (this browser only): channels the owner added, plus
+   per-channel overrides (edit / delete / enable-disable / featured /
+   working) applied on top of the built-in list. */
+var ADMIN_CHANGES_KEY = "bd-live-tv:admin-changes-v1";
+function loadAdminChanges() {
+  try {
+    var raw = JSON.parse(storeGet(ADMIN_CHANGES_KEY) || "null");
+    if (raw && typeof raw === "object") {
+      return {
+        added: Array.isArray(raw.added) ? raw.added.filter(function (c) {
+          return c && c.key && c.name && Array.isArray(c.streamUrls);
+        }) : [],
+        overrides: (raw.overrides && typeof raw.overrides === "object") ? raw.overrides : {}
+      };
+    }
+  } catch (e) { /* ignore corrupt data */ }
+  return { added: [], overrides: {} };
+}
+var adminChanges = loadAdminChanges();
+function saveAdminChanges() { storeSet(ADMIN_CHANGES_KEY, JSON.stringify(adminChanges)); }
+
+var allChannels = [];   /* every channel incl. disabled (admin view) */
+var channels = [];      /* enabled channels shown to viewers */
 var byKey = {};
-channels.forEach(function (c) { byKey[c.key] = c; });
-var workingCount = channels.filter(function (c) { return c.working; }).length;
+var adminByKey = {};
+var workingCount = 0;
+
+function sortChannelList(list) {
+  return list.sort(function (a, b) {
+    return (Number(b.working) - Number(a.working)) ||
+      (Number(b.featured) - Number(a.featured)) ||
+      ((a.sort || 0) - (b.sort || 0)) || a.name.localeCompare(b.name);
+  });
+}
+function rebuildChannels() {
+  var fields = ["name", "nameBn", "category", "logoUrl", "streamUrls", "working", "featured", "enabled"];
+  allChannels = baseChannels.concat(adminChanges.added).map(function (c) {
+    var copy = {
+      key: c.key, name: c.name, nameBn: c.nameBn || "", category: c.category || "Other",
+      logoUrl: c.logoUrl || "", streamUrls: (c.streamUrls || []).slice(),
+      working: Boolean(c.working), speedMs: (c.speedMs == null ? null : c.speedMs),
+      featured: Boolean(c.featured), sort: c.sort || 0,
+      enabled: c.enabled !== false, added: Boolean(c.added)
+    };
+    var ov = adminChanges.overrides[c.key];
+    if (ov && typeof ov === "object") {
+      fields.forEach(function (f) {
+        if (Object.prototype.hasOwnProperty.call(ov, f)) {
+          copy[f] = f === "streamUrls" ? (ov[f] || []).slice() : ov[f];
+        }
+      });
+      copy.deleted = ov.deleted === true;
+    }
+    return copy;
+  }).filter(function (c) { return !c.deleted; });
+  sortChannelList(allChannels);
+  channels = allChannels.filter(function (c) { return c.enabled !== false; });
+  byKey = {}; adminByKey = {};
+  channels.forEach(function (c) { byKey[c.key] = c; });
+  allChannels.forEach(function (c) { adminByKey[c.key] = c; });
+  workingCount = channels.filter(function (c) { return c.working; }).length;
+  updateCounts();
+}
+function updateCounts() {
+  var head = document.getElementById("headCounts");
+  if (head) head.textContent = bn(workingCount) + "টি চ্যানেল এখন চলমান · মোট " + bn(channels.length) + "টি";
+  var foot = document.getElementById("footerDate");
+  if (foot) {
+    try {
+      var asOf = new Date(GENERATED_AT).toLocaleString("bn-BD", {
+        day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit"
+      });
+      foot.textContent = "চ্যানেল তালিকা সর্বশেষ যাচাই: " + asOf + " · মোট " + bn(channels.length) +
+        "টি চ্যানেল, " + bn(workingCount) + "টির স্ট্রিম যাচাইয়ে চলমান।";
+    } catch (e) { /* ignore */ }
+  }
+}
+rebuildChannels();
 
 var favorites = new Set();
 try {
@@ -1149,6 +1525,628 @@ window.addEventListener("pageshow", onFocusOrShow);
 window.addEventListener("online", function () {
   if (userPaused) return;
   if ((hasPlayed || wasPlaying) && (video.paused || video.readyState < 3)) resumePlayback();
+});
+
+/* ---------------- admin panel (password protected, this browser only) ----------------
+   First visit: the owner sets their own password (min 6 chars, twice).
+   Only a salted SHA-256 hash is kept in localStorage — never the
+   password itself, and there is no default/backdoor password.
+   5 wrong attempts lock login for ~5 minutes. The dashboard DOM is
+   built only after a successful login and cleared on lock/logout,
+   so no admin controls exist before login. Channel changes persist
+   in localStorage and apply to the list immediately on this device. */
+
+var ADMIN_AUTH_KEY = "bd-live-tv:admin-auth-v1";
+var ADMIN_LOCK_KEY = "bd-live-tv:admin-lockout-v1";
+var adminUnlocked = false;
+var adminSearch = "";
+var adminFilter = "all";
+var adminCategory = "all";
+var editingKey = null;
+var formFeatured = false;
+var deleteConfirmKey = null;
+var restoreConfirm = false;
+var resetConfirmed = false;
+var lockTimer = null;
+
+function loadJson(key) {
+  try { return JSON.parse(storeGet(key) || "null"); } catch (e) { return null; }
+}
+function adminAuth() {
+  var a = loadJson(ADMIN_AUTH_KEY);
+  return (a && a.salt && a.hash) ? a : null;
+}
+function bytesToHex(bytes) {
+  return Array.from(bytes).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+}
+function hashPassword(password, salt) {
+  if (!window.crypto || !crypto.subtle || !crypto.getRandomValues) {
+    return Promise.reject(new Error("no-crypto"));
+  }
+  var data = new TextEncoder().encode(salt + ":" + password);
+  return crypto.subtle.digest("SHA-256", data).then(function (buf) {
+    return bytesToHex(new Uint8Array(buf));
+  });
+}
+function makeSalt() {
+  var arr = new Uint8Array(16);
+  crypto.getRandomValues(arr);
+  return bytesToHex(arr);
+}
+function setAdminPassword(password) {
+  var salt = makeSalt();
+  return hashPassword(password, salt).then(function (hash) {
+    storeSet(ADMIN_AUTH_KEY, JSON.stringify({ salt: salt, hash: hash, createdAt: Date.now() }));
+  });
+}
+function verifyAdminPassword(password) {
+  var auth = adminAuth();
+  if (!auth) return Promise.resolve(false);
+  return hashPassword(password, auth.salt).then(function (hash) { return hash === auth.hash; });
+}
+function lockState() {
+  var st = loadJson(ADMIN_LOCK_KEY) || {};
+  var fails = Number(st.fails) || 0;
+  var lockedUntil = Number(st.lockedUntil) || 0;
+  if (lockedUntil && lockedUntil <= Date.now()) {
+    fails = 0; lockedUntil = 0;
+    storeRemove(ADMIN_LOCK_KEY);
+  }
+  return { fails: fails, lockedUntil: lockedUntil };
+}
+function recordFailedLogin() {
+  var st = lockState();
+  st.fails += 1;
+  if (st.fails >= 5) st.lockedUntil = Date.now() + 5 * 60 * 1000;
+  storeSet(ADMIN_LOCK_KEY, JSON.stringify(st));
+  return st;
+}
+function clearFailedLogins() { storeRemove(ADMIN_LOCK_KEY); }
+
+function showAdminError(id, msg) {
+  var el = $(id);
+  el.textContent = msg || "";
+  el.hidden = !msg;
+}
+function updateLockoutUi() {
+  var st = lockState();
+  var locked = st.lockedUntil > Date.now();
+  var btn = $("loginSubmit");
+  if (btn) btn.disabled = locked;
+  if (locked) {
+    var mins = Math.max(1, Math.ceil((st.lockedUntil - Date.now()) / 60000));
+    showAdminError("loginError", "অনেকবার ভুল পাসওয়ার্ড দেওয়া হয়েছে। নিরাপত্তার জন্য প্রায় " +
+      bn(mins) + " মিনিট পর আবার চেষ্টা করুন।");
+  }
+  return locked;
+}
+function showAdminLock(mode) {
+  /* mode: "set" | "login" | "reset" (default: set if no password yet) */
+  if (!mode) mode = adminAuth() ? "login" : "set";
+  $("adminLock").hidden = false;
+  $("adminDash").innerHTML = "";
+  $("adminSetForm").hidden = mode !== "set";
+  $("adminLoginForm").hidden = mode !== "login";
+  $("adminResetView").hidden = mode !== "reset";
+  $("adminSetCloseRow").hidden = mode !== "set";
+  showAdminError("setPwError", "");
+  if (mode !== "login") showAdminError("loginError", "");
+  resetConfirmed = false;
+  $("resetConfirmToggle").setAttribute("aria-pressed", "false");
+  $("resetBtn").disabled = true;
+  if (lockTimer) { clearInterval(lockTimer); lockTimer = null; }
+  if (mode === "login") {
+    updateLockoutUi();
+    lockTimer = setInterval(updateLockoutUi, 15000);
+  }
+  var first = mode === "set" ? $("setPw1") : mode === "login" ? $("loginPw") : $("resetConfirmToggle");
+  setTimeout(function () { try { first.focus(); } catch (e) { /* ignore */ } }, 60);
+}
+function openAdmin() {
+  $("adminOverlay").hidden = false;
+  document.body.style.overflow = "hidden";
+  if (adminUnlocked) { buildDashboard(); }
+  else { showAdminLock(); }
+  $("adminOverlay").scrollTop = 0;
+}
+function closeAdmin() {
+  /* Closing always locks: the dashboard is removed from the page. */
+  adminUnlocked = false;
+  editingKey = null;
+  deleteConfirmKey = null;
+  restoreConfirm = false;
+  $("adminDash").innerHTML = "";
+  $("setPw1").value = ""; $("setPw2").value = ""; $("loginPw").value = "";
+  if (lockTimer) { clearInterval(lockTimer); lockTimer = null; }
+  $("adminOverlay").hidden = true;
+  document.body.style.overflow = "";
+}
+function unlockAdmin() {
+  adminUnlocked = true;
+  clearFailedLogins();
+  $("adminLock").hidden = true;
+  buildDashboard();
+  $("adminOverlay").scrollTop = 0;
+}
+
+/* Apply an admin change everywhere: persist, rebuild the public list,
+   and refresh the dashboard stats/list if it is open. */
+function refreshAfterAdminChange(message) {
+  saveAdminChanges();
+  var prevKey = selected ? selected.key : null;
+  rebuildChannels();
+  if (prevKey && byKey[prevKey]) {
+    selected = byKey[prevKey];   /* same channel, fresh data; playback untouched */
+    renderNow();
+  } else if (prevKey) {
+    /* Selected channel was deleted/disabled: move to the first
+       working channel (or first channel) and start it. */
+    selected = channels.filter(function (c) { return c.working; })[0] || channels[0] || null;
+    if (selected) {
+      storeSet(LAST_KEY, selected.key);
+      renderNow();
+      startChannel(selected);
+    } else {
+      try { video.pause(); } catch (e) { /* ignore */ }
+      destroyHls();
+      $("nowName").textContent = "কোনো চ্যানেল নেই";
+      $("nowMeta").textContent = "অ্যাডমিন প্যানেল থেকে চ্যানেল চালু করুন";
+      $("nowBadge").className = "now-badge down";
+      $("nowBadge").textContent = "বন্ধ";
+    }
+  }
+  renderChips();
+  renderGrid();
+  if (adminUnlocked) {
+    renderAdminStats();
+    renderAdminList();
+  }
+  if (message) setAdminMsg(message);
+}
+function setAdminMsg(msg) {
+  var el = $("adminMsg");
+  if (el) { el.textContent = msg || ""; el.hidden = !msg; }
+}
+function setOverride(key, patch) {
+  var ov = adminChanges.overrides[key] || {};
+  Object.keys(patch).forEach(function (k) { ov[k] = patch[k]; });
+  adminChanges.overrides[key] = ov;
+}
+
+function categoryOptions(selectedCat) {
+  return Object.keys(CATEGORY_BN).map(function (k) {
+    return '<option value="' + esc(k) + '"' + (k === selectedCat ? " selected" : "") + ">" +
+      esc(CATEGORY_BN[k]) + "</option>";
+  }).join("");
+}
+function buildDashboard() {
+  var dash = $("adminDash");
+  dash.innerHTML =
+    '<div class="admin-head"><div><h2>অ্যাডমিন ড্যাশবোর্ড</h2>' +
+    "<p>চ্যানেল যোগ, সম্পাদনা, বন্ধ/চালু ও ফিচার্ড করুন। পরিবর্তন সঙ্গে সঙ্গে তালিকায় দেখা যাবে।</p></div>" +
+    '<div class="admin-head-actions">' +
+    '<button type="button" class="admin-ghost" id="adminLogoutBtn">লগআউট</button>' +
+    '<button type="button" class="admin-ghost" id="adminCloseDashBtn">বন্ধ করুন</button>' +
+    "</div></div>" +
+    '<div class="admin-stats" id="adminStats"></div>' +
+    '<p class="admin-msg" id="adminMsg" role="status" aria-live="polite" hidden></p>' +
+
+    '<section class="admin-card"><h3>চ্যানেল তালিকা</h3>' +
+    '<div class="admin-tools">' +
+    '<label class="admin-field"><span>খুঁজুন</span>' +
+    '<input type="search" id="adminSearchInput" aria-label="অ্যাডমিন চ্যানেল খুঁজুন" placeholder="নাম লিখুন — যেমন Somoy, যমুনা…" autocomplete="off"></label>' +
+    '<label class="admin-field"><span>ফিল্টার</span><select id="adminFilterSelect">' +
+    '<option value="all">সব চ্যানেল</option>' +
+    '<option value="working">চলমান (LIVE)</option>' +
+    '<option value="down">স্ট্রিম বন্ধ থাকতে পারে</option>' +
+    '<option value="featured">ফিচার্ড</option>' +
+    '<option value="disabled">নিষ্ক্রিয় (বন্ধ করা)</option>' +
+    '<option value="added">আমার যোগ করা</option>' +
+    "</select></label>" +
+    '<label class="admin-field"><span>ক্যাটাগরি</span><select id="adminCategorySelect">' +
+    '<option value="all">সব ক্যাটাগরি</option>' + categoryOptions("") +
+    "</select></label></div>" +
+    '<ul class="admin-list" id="adminList"></ul>' +
+    '<p class="admin-note" id="adminListNote" style="text-align:left"></p></section>' +
+
+    '<section class="admin-card"><h3 id="afTitle">নতুন চ্যানেল যোগ করুন</h3>' +
+    '<form id="adminChannelForm"><div class="admin-form-grid">' +
+    '<label class="admin-field"><span>চ্যানেলের নাম *</span>' +
+    '<input type="text" id="afName" placeholder="যেমন: My TV" autocomplete="off" required></label>' +
+    '<label class="admin-field"><span>বাংলা নাম</span>' +
+    '<input type="text" id="afNameBn" placeholder="যেমন: মাই টিভি" autocomplete="off"></label>' +
+    '<label class="admin-field"><span>ক্যাটাগরি</span><select id="afCategory">' +
+    categoryOptions("General") + "</select></label>" +
+    '<label class="admin-field"><span>লোগো URL (https, ঐচ্ছিক)</span>' +
+    '<input type="url" id="afLogo" placeholder="https://…" autocomplete="off"></label>' +
+    '<label class="admin-field wide"><span>Stream URL (https HLS, প্রতি লাইনে একটি) *</span>' +
+    '<textarea id="afStreams" placeholder="https://example.com/live/stream.m3u8" autocomplete="off" required></textarea></label>' +
+    "</div>" +
+    '<p style="margin:.2rem 0 1rem"><button type="button" class="toggle-btn" id="afFeaturedBtn" aria-pressed="false">' +
+    '<span class="dot" aria-hidden="true"></span>ফিচার্ড চ্যানেল</button></p>' +
+    '<p class="admin-error" id="afError" role="alert" hidden></p>' +
+    '<div class="admin-form-actions">' +
+    '<button type="submit" class="admin-primary" id="afSaveBtn">চ্যানেল যোগ করুন</button>' +
+    '<button type="button" class="admin-ghost" id="afCancelBtn" hidden>সম্পাদনা বাতিল</button>' +
+    "</div></form></section>" +
+
+    '<section class="admin-card"><h3>পাসওয়ার্ড বদলান</h3>' +
+    '<form id="adminChangePwForm"><div class="admin-form-grid">' +
+    '<label class="admin-field"><span>বর্তমান পাসওয়ার্ড</span>' +
+    '<span class="pw-wrap"><input type="password" id="cpCurrent" aria-label="বর্তমান পাসওয়ার্ড" autocomplete="current-password" required>' +
+    '<button type="button" class="pw-toggle" data-toggle-pw="cpCurrent">দেখান</button></span></label>' +
+    '<label class="admin-field"><span>নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</span>' +
+    '<span class="pw-wrap"><input type="password" id="cpNew" aria-label="নতুন পাসওয়ার্ড" autocomplete="new-password" minlength="6" required>' +
+    '<button type="button" class="pw-toggle" data-toggle-pw="cpNew">দেখান</button></span></label>' +
+    '<label class="admin-field"><span>নতুন পাসওয়ার্ড আবার লিখুন</span>' +
+    '<span class="pw-wrap"><input type="password" id="cpNew2" aria-label="নতুন পাসওয়ার্ড আবার লিখুন" autocomplete="new-password" minlength="6" required>' +
+    '<button type="button" class="pw-toggle" data-toggle-pw="cpNew2">দেখান</button></span></label>' +
+    "</div>" +
+    '<p class="admin-error" id="cpError" role="alert" hidden></p>' +
+    '<div class="admin-form-actions"><button type="submit" class="admin-primary">পাসওয়ার্ড বদলান</button></div>' +
+    "</form></section>" +
+
+    '<section class="admin-card"><h3>আগের তালিকায় ফিরুন</h3>' +
+    "<p style=\"margin:0 0 .9rem;color:var(--dim);line-height:1.55rem\">সব অ্যাডমিন পরিবর্তন মুছে মূল চ্যানেল তালিকায় ফিরে যান। পাসওয়ার্ড ও প্রিয় তালিকা থাকবে।</p>" +
+    '<button type="button" class="admin-ghost danger" id="adminRestoreBtn">সব অ্যাডমিন পরিবর্তন মুছুন</button>' +
+    '<p class="admin-note" style="text-align:left">অ্যাডমিন পরিবর্তন শুধু এই ব্রাউজার/ডিভাইসেই সেভ থাকে — অন্য দর্শকের কাছে যাবে না।</p>' +
+    "</section>";
+
+  $("adminSearchInput").value = adminSearch;
+  $("adminFilterSelect").value = adminFilter;
+  $("adminCategorySelect").value = adminCategory;
+  editingKey = null;
+  formFeatured = false;
+  renderAdminStats();
+  renderAdminList();
+}
+function renderAdminStats() {
+  var el = $("adminStats");
+  if (!el) return;
+  var stats = [
+    [channels.length, "মোট চ্যানেল"],
+    [workingCount, "চলমান"],
+    [channels.filter(function (c) { return c.featured; }).length, "ফিচার্ড"],
+    [allChannels.filter(function (c) { return c.enabled === false; }).length, "নিষ্ক্রিয়"],
+    [allChannels.filter(function (c) { return c.added; }).length, "যোগ করা"],
+    [channels.filter(function (c) { return favorites.has(c.key); }).length, "প্রিয়"]
+  ];
+  el.innerHTML = stats.map(function (st) {
+    return '<div class="admin-stat"><b>' + bn(st[0]) + "</b><span>" + esc(st[1]) + "</span></div>";
+  }).join("");
+}
+function adminFilteredChannels() {
+  var q = adminSearch.trim().toLowerCase();
+  return allChannels.filter(function (c) {
+    if (adminFilter === "working" && !(c.working && c.enabled !== false)) return false;
+    if (adminFilter === "down" && c.working) return false;
+    if (adminFilter === "featured" && !c.featured) return false;
+    if (adminFilter === "disabled" && c.enabled !== false) return false;
+    if (adminFilter === "added" && !c.added) return false;
+    if (adminCategory !== "all" && c.category !== adminCategory) return false;
+    if (q) {
+      var hay = (c.name + " " + c.nameBn + " " + (CATEGORY_BN[c.category] || "") + " " + c.category).toLowerCase();
+      if (hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  });
+}
+function adminRowHtml(c) {
+  var badges = "";
+  if (c.enabled === false) badges += '<span class="admin-badge offb">নিষ্ক্রিয়</span>';
+  else if (c.working) badges += '<span class="admin-badge live">LIVE</span>';
+  else badges += '<span class="admin-badge">স্ট্রিম বন্ধ থাকতে পারে</span>';
+  if (c.featured) badges += '<span class="admin-badge feat">★ ফিচার্ড</span>';
+  if (c.added) badges += '<span class="admin-badge">যোগ করা</span>';
+  var delLabel = deleteConfirmKey === c.key ? "নিশ্চিত মুছুন?" : "মুছুন";
+  return '<li class="admin-row' + (c.enabled === false ? " off" : "") + '">' +
+    '<div class="admin-row-main"><p class="admin-row-name">' + esc(c.name) +
+    (c.nameBn ? " · " + esc(c.nameBn) : "") + "</p>" +
+    '<p class="admin-row-meta">' + esc(CATEGORY_BN[c.category] || "অন্যান্য") + " · " +
+    bn(c.streamUrls.length) + "টি সার্ভার</p>" +
+    '<div class="admin-badges">' + badges + "</div></div>" +
+    '<div class="admin-row-actions">' +
+    '<button type="button" class="admin-ghost small" data-admin-action="edit" data-key="' + esc(c.key) + '">সম্পাদনা</button>' +
+    '<button type="button" class="admin-ghost small" data-admin-action="test" data-key="' + esc(c.key) + '">স্ট্রিম টেস্ট</button>' +
+    '<button type="button" class="admin-ghost small" data-admin-action="featured" data-key="' + esc(c.key) + '" aria-pressed="' + Boolean(c.featured) + '">' +
+    (c.featured ? "ফিচার্ড বন্ধ" : "ফিচার্ড করুন") + "</button>" +
+    '<button type="button" class="admin-ghost small" data-admin-action="toggle" data-key="' + esc(c.key) + '" aria-pressed="' + (c.enabled !== false) + '">' +
+    (c.enabled === false ? "চালু করুন" : "বন্ধ করুন") + "</button>" +
+    '<button type="button" class="admin-ghost small danger" data-admin-action="delete" data-key="' + esc(c.key) + '">' + delLabel + "</button>" +
+    "</div></li>";
+}
+function renderAdminList() {
+  var list = $("adminList");
+  if (!list) return;
+  var vis = adminFilteredChannels();
+  var shown = vis.slice(0, 80);
+  list.innerHTML = shown.length
+    ? shown.map(adminRowHtml).join("")
+    : '<li class="admin-row"><div class="admin-row-main"><p class="admin-row-name">কোনো চ্যানেল পাওয়া যায়নি</p>' +
+      '<p class="admin-row-meta">অন্য নাম বা ফিল্টার দিয়ে খুঁজে দেখুন।</p></div></li>';
+  $("adminListNote").textContent = vis.length > shown.length
+    ? "মোট " + bn(vis.length) + "টির মধ্যে প্রথম " + bn(shown.length) + "টি দেখানো হচ্ছে — বাকিগুলো খুঁজে বের করুন।"
+    : "মোট " + bn(vis.length) + "টি চ্যানেল।";
+}
+function fillChannelForm(c) {
+  editingKey = c ? c.key : null;
+  formFeatured = c ? Boolean(c.featured) : false;
+  $("afTitle").textContent = c ? "চ্যানেল সম্পাদনা: " + c.name : "নতুন চ্যানেল যোগ করুন";
+  $("afName").value = c ? c.name : "";
+  $("afNameBn").value = c ? c.nameBn : "";
+  $("afCategory").value = c ? c.category : "General";
+  $("afLogo").value = c ? c.logoUrl : "";
+  $("afStreams").value = c ? c.streamUrls.join("\n") : "";
+  $("afFeaturedBtn").setAttribute("aria-pressed", String(formFeatured));
+  $("afSaveBtn").textContent = c ? "পরিবর্তন সেভ করুন" : "চ্যানেল যোগ করুন";
+  $("afCancelBtn").hidden = !c;
+  showAdminError("afError", "");
+}
+function validHttpsUrl(value, allowYoutube) {
+  try {
+    var u = new URL(value);
+    if (u.protocol !== "https:") return false;
+    var host = u.hostname.toLowerCase();
+    if (!allowYoutube && (host.indexOf("youtube.com") !== -1 || host === "youtu.be" ||
+        host.indexOf("youtube-nocookie.com") !== -1)) return false;
+    return true;
+  } catch (e) { return false; }
+}
+function saveChannelForm() {
+  var name = $("afName").value.trim();
+  var nameBn = $("afNameBn").value.trim();
+  var category = $("afCategory").value;
+  var logoUrl = $("afLogo").value.trim();
+  var streams = $("afStreams").value.split(/\s+/).map(function (x) { return x.trim(); }).filter(Boolean);
+  /* de-duplicate, keep order */
+  streams = streams.filter(function (u, i) { return streams.indexOf(u) === i; });
+
+  if (!name) { showAdminError("afError", "চ্যানেলের নাম লিখুন।"); return; }
+  if (!streams.length) { showAdminError("afError", "কমপক্ষে একটি stream URL দিন।"); return; }
+  for (var i = 0; i < streams.length; i++) {
+    if (!validHttpsUrl(streams[i], false)) {
+      showAdminError("afError", "Stream URL অবশ্যই https হতে হবে এবং YouTube লিংক চলবে না: " + streams[i]);
+      return;
+    }
+  }
+  if (logoUrl && !validHttpsUrl(logoUrl, true)) {
+    showAdminError("afError", "লোগো URL অবশ্যই https হতে হবে।");
+    return;
+  }
+  showAdminError("afError", "");
+
+  if (editingKey && adminByKey[editingKey]) {
+    var before = adminByKey[editingKey];
+    var streamsChanged = JSON.stringify(before.streamUrls) !== JSON.stringify(streams);
+    var patch = {
+      name: name, nameBn: nameBn, category: category, logoUrl: logoUrl,
+      streamUrls: streams, featured: formFeatured
+    };
+    if (streamsChanged) patch.working = false;
+    setOverride(editingKey, patch);
+    var editedName = name;
+    fillChannelForm(null);
+    refreshAfterAdminChange("“" + editedName + "” আপডেট হয়েছে।" +
+      (streamsChanged ? " নতুন স্ট্রিম যাচাই করতে “স্ট্রিম টেস্ট” চাপুন।" : ""));
+  } else {
+    var slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "channel";
+    var key = "admin-" + slug + "-" + Date.now().toString(36);
+    adminChanges.added.push({
+      key: key, name: name, nameBn: nameBn, category: category, logoUrl: logoUrl,
+      streamUrls: streams, working: false, speedMs: null, featured: formFeatured,
+      sort: 9999, enabled: true, added: true
+    });
+    fillChannelForm(null);
+    refreshAfterAdminChange("“" + name + "” যোগ হয়েছে। স্ট্রিম চলছে কিনা দেখতে “স্ট্রিম টেস্ট” চাপুন।");
+  }
+}
+function testStream(channel, btn) {
+  var urls = channel.streamUrls.filter(function (u) { return u.indexOf("https://") === 0; }).slice(0, 3);
+  if (!urls.length) { setAdminMsg("“" + channel.name + "”-এর কোনো https stream URL নেই।"); return; }
+  if (btn) { btn.disabled = true; btn.textContent = "পরীক্ষা হচ্ছে…"; }
+  setAdminMsg("“" + channel.name + "” স্ট্রিম পরীক্ষা করা হচ্ছে…");
+  var idx = 0;
+  function tryNext() {
+    if (idx >= urls.length) {
+      if (btn) { btn.disabled = false; btn.textContent = "স্ট্রিম টেস্ট"; }
+      setAdminMsg("“" + channel.name + "” স্ট্রিমে সাড়া পাওয়া যায়নি — সার্ভার বন্ধ থাকতে পারে, " +
+        "অথবা বাংলাদেশের বাইরে থেকে ব্লক থাকতে পারে। তবু চ্যানেলটি চালিয়ে দেখতে পারেন।");
+      return;
+    }
+    var url = urls[idx++];
+    var controller = ("AbortController" in window) ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { try { controller.abort(); } catch (e) { /* ignore */ } }, 8000) : null;
+    fetch(url, { mode: "cors", credentials: "omit", cache: "no-store", signal: controller ? controller.signal : undefined })
+      .then(function (res) { return res.ok ? res.text() : ""; })
+      .then(function (text) {
+        if (timer) clearTimeout(timer);
+        if (text && text.indexOf("#EXTM3U") !== -1) {
+          setOverride(channel.key, { working: true });
+          refreshAfterAdminChange("“" + channel.name + "” স্ট্রিম চলছে — LIVE হিসেবে চিহ্নিত করা হয়েছে।");
+        } else {
+          tryNext();
+        }
+      })
+      .catch(function () {
+        if (timer) clearTimeout(timer);
+        tryNext();
+      });
+  }
+  tryNext();
+}
+
+/* ---- admin events ---- */
+$("adminBtn").addEventListener("click", openAdmin);
+["adminCloseBtn1", "adminCloseBtn2", "adminCloseBtn3"].forEach(function (id) {
+  $(id).addEventListener("click", closeAdmin);
+});
+$("forgotBtn").addEventListener("click", function () { showAdminLock("reset"); });
+$("backToLoginBtn").addEventListener("click", function () { showAdminLock("login"); });
+$("resetConfirmToggle").addEventListener("click", function () {
+  resetConfirmed = !resetConfirmed;
+  this.setAttribute("aria-pressed", String(resetConfirmed));
+  $("resetBtn").disabled = !resetConfirmed;
+});
+$("resetBtn").addEventListener("click", function () {
+  if (!resetConfirmed) return;
+  storeRemove(ADMIN_AUTH_KEY);
+  storeRemove(ADMIN_CHANGES_KEY);
+  storeRemove(ADMIN_LOCK_KEY);
+  adminChanges = { added: [], overrides: {} };
+  adminUnlocked = false;
+  refreshAfterAdminChange("");
+  showAdminLock("set");
+  $("adminLockNote").textContent = "রিসেট হয়ে গেছে। এখন নতুন অ্যাডমিন পাসওয়ার্ড তৈরি করুন। " +
+    "অ্যাডমিন পরিবর্তন শুধু এই ব্রাউজার/ডিভাইসেই সেভ থাকে।";
+});
+document.addEventListener("click", function (e) {
+  var t = e.target.closest ? e.target.closest("[data-toggle-pw]") : null;
+  if (!t) return;
+  var input = $(t.getAttribute("data-toggle-pw"));
+  if (!input) return;
+  var show = input.type === "password";
+  input.type = show ? "text" : "password";
+  t.textContent = show ? "লুকান" : "দেখান";
+});
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && !$("adminOverlay").hidden) closeAdmin();
+});
+$("adminOverlay").addEventListener("click", function (e) {
+  if (e.target === this) closeAdmin();
+});
+
+$("adminSetForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var p1 = $("setPw1").value;
+  var p2 = $("setPw2").value;
+  if (p1.length < 6) { showAdminError("setPwError", "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।"); return; }
+  if (p1 !== p2) { showAdminError("setPwError", "দুটি পাসওয়ার্ড মিলছে না — আবার লিখুন।"); return; }
+  setAdminPassword(p1).then(function () {
+    $("setPw1").value = ""; $("setPw2").value = "";
+    unlockAdmin();
+    setAdminMsg("পাসওয়ার্ড তৈরি হয়েছে। পরেরবার এই পাসওয়ার্ড দিয়েই লগইন করতে হবে।");
+  }).catch(function () {
+    showAdminError("setPwError", "এই ব্রাউজারে নিরাপদভাবে পাসওয়ার্ড সেভ করা যাচ্ছে না। HTTPS লিংক দিয়ে সাইটটি খুলে আবার চেষ্টা করুন।");
+  });
+});
+$("adminLoginForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  if (updateLockoutUi()) return;
+  var pw = $("loginPw").value;
+  verifyAdminPassword(pw).then(function (ok) {
+    if (ok) {
+      $("loginPw").value = "";
+      showAdminError("loginError", "");
+      unlockAdmin();
+    } else {
+      var st = recordFailedLogin();
+      $("loginPw").value = "";
+      if (st.lockedUntil > Date.now()) {
+        updateLockoutUi();
+      } else {
+        showAdminError("loginError", "ভুল পাসওয়ার্ড। আর " + bn(5 - st.fails) +
+          " বার ভুল হলে ৫ মিনিটের জন্য লগইন বন্ধ হয়ে যাবে।");
+      }
+    }
+  }).catch(function () {
+    showAdminError("loginError", "যাচাই করা যাচ্ছে না। HTTPS লিংক দিয়ে সাইটটি খুলে আবার চেষ্টা করুন।");
+  });
+});
+
+$("adminDash").addEventListener("click", function (e) {
+  if (e.target.closest("#adminLogoutBtn") || e.target.closest("#adminCloseDashBtn")) {
+    closeAdmin();
+    return;
+  }
+  if (e.target.closest("#afFeaturedBtn")) {
+    formFeatured = !formFeatured;
+    $("afFeaturedBtn").setAttribute("aria-pressed", String(formFeatured));
+    return;
+  }
+  if (e.target.closest("#afCancelBtn")) { fillChannelForm(null); return; }
+  if (e.target.closest("#adminRestoreBtn")) {
+    var btn = $("adminRestoreBtn");
+    if (!restoreConfirm) {
+      restoreConfirm = true;
+      btn.textContent = "নিশ্চিত? সব পরিবর্তন মুছে যাবে — আবার চাপুন";
+      return;
+    }
+    restoreConfirm = false;
+    adminChanges = { added: [], overrides: {} };
+    editingKey = null;
+    refreshAfterAdminChange("সব অ্যাডমিন পরিবর্তন মুছে মূল তালিকায় ফিরে গেছে।");
+    btn.textContent = "সব অ্যাডমিন পরিবর্তন মুছুন";
+    return;
+  }
+  var actionBtn = e.target.closest ? e.target.closest("[data-admin-action]") : null;
+  if (!actionBtn) return;
+  var key = actionBtn.getAttribute("data-key");
+  var channel = adminByKey[key];
+  if (!channel) return;
+  var action = actionBtn.getAttribute("data-admin-action");
+  if (action !== "delete") deleteConfirmKey = null;
+  if (action === "edit") {
+    fillChannelForm(channel);
+    var form = $("adminChannelForm");
+    if (form) form.scrollIntoView({ behavior: "smooth", block: "start" });
+    setAdminMsg("“" + channel.name + "” সম্পাদনা করছেন — নিচের ফর্মে পরিবর্তন করে সেভ করুন।");
+  } else if (action === "test") {
+    testStream(channel, actionBtn);
+  } else if (action === "featured") {
+    setOverride(key, { featured: !channel.featured });
+    refreshAfterAdminChange(channel.featured
+      ? "“" + channel.name + "” ফিচার্ড থেকে সরানো হয়েছে।"
+      : "“" + channel.name + "” ফিচার্ড করা হয়েছে।");
+  } else if (action === "toggle") {
+    var enable = channel.enabled === false;
+    setOverride(key, { enabled: enable });
+    refreshAfterAdminChange(enable
+      ? "“" + channel.name + "” চালু করা হয়েছে — তালিকায় দেখা যাবে।"
+      : "“" + channel.name + "” বন্ধ করা হয়েছে — দর্শকের তালিকায় দেখা যাবে না।");
+  } else if (action === "delete") {
+    if (deleteConfirmKey !== key) {
+      deleteConfirmKey = key;
+      renderAdminList();
+      setAdminMsg("“" + channel.name + "” মুছতে আবার “নিশ্চিত মুছুন?” চাপুন।");
+      return;
+    }
+    deleteConfirmKey = null;
+    setOverride(key, { deleted: true });
+    if (editingKey === key) fillChannelForm(null);
+    refreshAfterAdminChange("“" + channel.name + "” মুছে ফেলা হয়েছে।");
+  }
+});
+$("adminDash").addEventListener("input", function (e) {
+  if (e.target.id === "adminSearchInput") {
+    adminSearch = e.target.value;
+    deleteConfirmKey = null;
+    renderAdminList();
+  }
+});
+$("adminDash").addEventListener("change", function (e) {
+  if (e.target.id === "adminFilterSelect") { adminFilter = e.target.value; renderAdminList(); }
+  if (e.target.id === "adminCategorySelect") { adminCategory = e.target.value; renderAdminList(); }
+});
+$("adminDash").addEventListener("submit", function (e) {
+  e.preventDefault();
+  if (e.target.id === "adminChannelForm") { saveChannelForm(); return; }
+  if (e.target.id === "adminChangePwForm") {
+    var current = $("cpCurrent").value;
+    var next = $("cpNew").value;
+    var next2 = $("cpNew2").value;
+    if (next.length < 6) { showAdminError("cpError", "নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।"); return; }
+    if (next !== next2) { showAdminError("cpError", "নতুন পাসওয়ার্ড দুটি মিলছে না — আবার লিখুন।"); return; }
+    verifyAdminPassword(current).then(function (ok) {
+      if (!ok) { showAdminError("cpError", "বর্তমান পাসওয়ার্ড ভুল।"); return; }
+      return setAdminPassword(next).then(function () {
+        $("cpCurrent").value = ""; $("cpNew").value = ""; $("cpNew2").value = "";
+        showAdminError("cpError", "");
+        setAdminMsg("পাসওয়ার্ড বদলানো হয়েছে। পরেরবার নতুন পাসওয়ার্ড দিয়ে লগইন করুন।");
+      });
+    }).catch(function () {
+      showAdminError("cpError", "পাসওয়ার্ড বদলানো যাচ্ছে না। HTTPS লিংক দিয়ে সাইটটি খুলে আবার চেষ্টা করুন।");
+    });
+  }
 });
 
 /* ---------------- controls ---------------- */
