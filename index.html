@@ -1037,7 +1037,7 @@ header.site{gap:.45rem;padding-top:.45rem;padding-bottom:.25rem}
           <div id="loadBar" style="width:0%"></div>
         </div>
         <div class="btn-row">
-          <button type="button" class="btn-ghost" id="nextServerBtn">পরের সার্ভার</button>
+          <button type="button" class="btn-ghost" id="nextServerBtn">⚡ পরের সার্ভার</button>
           <button type="button" class="btn-ghost" id="nextChannelBtn1">পরের চ্যানেল</button>
         </div>
       </div>
@@ -1175,7 +1175,7 @@ var LAST_KEY = "bd-live-tv:last-channel";
 var FAV_KEY = "bd-live-tv:favorites";
 var GOOD_PREFIX = "bd-live-tv:good-server:";
 var BACKGROUND_KEY = "bd-live-tv:background-play";
-var BD_HOSTS = ["gpcdn.net", "aynaott.com", "ncare.live", "jagobd.com.bd", "itcnbd.live", "sonarbanglatv.com", "ekusheyserver.com", "bdix", ".com.bd"];
+var BD_HOSTS = ["gpcdn.net", "aynaott.com", "ncare.live", "jagobd.com.bd", "itcnbd.live", "sonarbanglatv.com", "ekusheyserver.com", "bdix", ".com.bd", "bbaria.net", "shamon-cable.net", "toffeelive.com", "aynascope.net"];
 
 function bn(n) { return Number(n).toLocaleString("bn-BD"); }
 function esc(s) {
@@ -1193,11 +1193,103 @@ function isBdHost(url) {
   } catch (e) { return false; }
 }
 
+/* Fast extra servers merged 2026-12-20 from public IPTV playlists
+   (iptv-org BD/Bengali + community BD playlists). Each was probed:
+   playlist responded with #EXTM3U + CORS, except Bangladesh-hosted
+   gpcdn/aynaott entries that geo-block outside BD (403 here) but are
+   the fastest option for viewers in Bangladesh. The player races
+   all of a channel's servers and plays whichever answers first,
+   so a dead extra never blocks a working one. */
+var EXTRA_FAST_SERVERS = {
+  "8xm": ["https://vodzong.mjunoon.tv:8087/streamtest/8XM-131/playlist.m3u8"],
+  "9xjalwa": ["https://fta.ektv.in/live/161/master.m3u8", "https://tvsen6.aynaott.com/CiPT1VTG8bVekeAZiibd/index.m3u8"],
+  "aajtak": ["https://fta.ektv.in/live/87/87_0.m3u8"],
+  "abpananda": ["https://amg01412-xiaomiasia-abpananda-xiaomi-lzyzw.amagi.tv/playlist/amg01412-xiaomiasia-abpananda-xiaomi/playlist.m3u8"],
+  "abpnews": ["https://amg01412-xiaomiasia-abpnews-xiaomi-szg3x.amagi.tv/ts-eu-w1-n2/playlist/amg01412-xiaomiasia-abpnews-xiaomi/playlist.m3u8"],
+  "amardigitaltv": ["https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/amardigital.stream/playlist.m3u8"],
+  "arirangtv": ["https://dash3.antik.sk/live/test_arirang/playlist.m3u8"],
+  "arynews": ["https://arynewsm.aryzap.com/v1/0183ea205add0b8ed5941a38bc6f/018ad63928611ea50695040da296/main.m3u8"],
+  "aspor": ["https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor_720p.m3u8"],
+  "b4ubhojpuri": ["https://fta.ektv.in/live/174/master.m3u8"],
+  "b4umovies": ["https://fta.ektv.in/live/43/43_0.m3u8"],
+  "balleballe": ["https://cdn.pishow.tv/ott/live/987/master.m3u8"],
+  "beinsportsxtra": ["https://bein-esp-xumo.amagi.tv/playlistR720P.m3u8"],
+  "bestthrillertv": ["https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/ce168a85-c8d4-41d6-a597-cc8fd7baddd9/manifest.m3u8"],
+  "bhichannel": ["https://server.livelegitpro.in/bhichannel/bhichannel/tracks-v1a1/mono.m3u8"],
+  "bollywoodmasala": ["https://sofast-lg.vgcdn.net/sofastplayout/751631cf-7a0d-356e-676e-b84cfec03391_0_HLS/manifest.m3u8"],
+  "cgtndocumentary": ["https://0472.org/hls/cgtnd.m3u8"],
+  "cnainternational": ["https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5.m3u8"],
+  "cnninternational": ["https://mediapackage-ptcn-source.fullscreen.nz/index.m3u8"],
+  "colorsbanglacinema": ["https://livetv.shamon-cable.net:8443/Colors-bangla-cinema/index.m3u8"],
+  "dangaltv": ["https://fta.ektv.in/live/17/master.m3u8"],
+  "ddbharati": ["https://mumbai-edge.smartplaytv.in/DDBharathi/index.m3u8"],
+  "ddurdu": ["https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/9b91e9007e754db39a8b32c6bfc5b24a/index_3.m3u8"],
+  "dtvusa": ["https://cdn.dtvusa.com/dtv/index.m3u8"],
+  "dwenglish": ["https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8?v=1"],
+  "epicbhojpuridigital": ["https://cc-8hy4a26pz2uos.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-8hy4a26pz2uos/45b71b91-51a1-4cfd-a422-c7f32efbf377/3.m3u8"],
+  "espn": ["https://tvsen5.aynaott.com/espn/index.m3u8"],
+  "fifa": ["https://a62dad94.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0ZJRkFQbHVzRW5nbGlzaF9ITFM/playlist.m3u8"],
+  "foxsports": ["https://d1jzu95oc8fgt3.cloudfront.net/FOX_Sports720p.m3u8"],
+  "foxsports2": ["https://tvsen7.aynaott.com/foxsports2/index.m3u8"],
+  "goldmines": ["https://fta.ektv.in/live/53/53_0.m3u8", "https://tvsen3.aynaott.com/VamXuQH8/index.m3u8"],
+  "goldminesbollywood": ["https://tvsen6.aynaott.com/55xNrLdf/index.m3u8"],
+  "goldminesmovies": ["https://tvsen3.aynaott.com/5CGfPvGp/index.m3u8"],
+  "goodnewstoday": ["https://tezlive-amd.akamaized.net/hls/live/2016145/gnt/gntlive/live_720p/chunks.m3u8"],
+  "hbo": ["https://tvsen7.aynaott.com/hbo/index.m3u8"],
+  "hbo2": ["https://tvsen7.aynaott.com/hbo2/index.m3u8"],
+  "historyhit": ["https://ldsaaaaaa-timeline-samsung-uk-azlgu.amagi.tv/ts-eu-w1-n2/playlist/ldsAAAAAA-timeline-samsung-uk/playlist.m3u8"],
+  "historytv18": ["https://n18syndication.akamaized.net/bpk-tv/History_HD_NW18_MOB/output01/master.m3u8"],
+  "indiatoday": ["https://indiatodaylive.akamaized.net/hls/live/2014320/indiatoday/indiatodaylive/live_720p/chunks.m3u8", "https://feeds.intoday.in/hltapps/api/master.m3u8"],
+  "indiatv": ["https://fta.ektv.in/live/586/master.m3u8"],
+  "indiatvspeednews": ["https://amg01550-indiatv-indiatv-speed-mi-xiaomi-zgmaw.amagi.tv/playlist/amg01550-indiatv-indiatv-speed-mi-xiaomi/playlist.m3u8"],
+  "jalshamovies": ["https://livetv.shamon-cable.net:8443/Jalsha-Movies/index.m3u8"],
+  "jalwatv": ["https://vodzong.mjunoon.tv:8087/streamtest/JalwaTV-135/live/135M/chunks.m3u8"],
+  "mrbeananimated": ["https://amg00627-amg00627c30-rakuten-es-3990.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanescc-rakutenes/playlist.m3u8"],
+  "mrbeanliveaction": ["https://amg00627-amg00627c40-rakuten-uk-5725.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanpopupcc-rakutenuk/playlist.m3u8"],
+  "msports": ["https://cdn.rabta.stream/M-Sports/tracks-v1a1/mono.m3u8"],
+  "nationalgeographic": ["https://tvsen6.aynaott.com/natgeo/tracks-v1a1/mono.ts.m3u8"],
+  "ndtv24x7": ["https://ndtv24x7elemarchana.akamaized.net/hls/live/2003678-b/ndtv24x7/masterb_720p@3.m3u8"],
+  "ndtvgoodtimes": ["https://d2gvyg6lvauoko.cloudfront.net/230226/ndtvgoodtimes/chunks.m3u8"],
+  "news18bangla": ["https://n18syndication.akamaized.net/bpk-tv/News18_Bangla_NW18_MOB/output01/master.m3u8"],
+  "news18india": ["https://amg01448-samsungin-news18india-samsungin-ad-gx.amagi.tv/ts-ap-s1-n1/playlist/amg01448-samsungin-news18india-samsungin/playlist.m3u8"],
+  "newsxworld": ["https://fta.ektv.in/live/610/master.m3u8"],
+  "nhbollyflix": ["https://cc-r5hupcym5oehh.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-r5hupcym5oehh/ece6e311-8eb0-4fdf-8378-d337cba07ec2/0.m3u8"],
+  "nhbollyraga": ["https://cc-up9j649x4thrj.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-up9j649x4thrj/f935ee75-bf1b-4bf6-a30c-1f096a0083c5/0.m3u8"],
+  "nickjr": ["https://streaming.onnethn.com/NICK_JR/playlist.m3u8"],
+  "nrbtv": ["https://app.ncare.live/c3VydmVyX8RpbEU9Mi8xNy8yMDE0GIDU6RgzQ6NTAgdEoaeFzbF92YWxIZTO0U0ezN1IzMyfvcGVMZEJCTEFWeVN3PTOmdFsaWRtaW51aiPhnPTI2/nrb-eu.stream/playlist.m3u8"],
+  "ptcchakde": ["https://fta.ektv.in/live/180/master.m3u8"],
+  "republicbangla": ["https://fta.ektv.in/live/663/master.m3u8"],
+  "republicbharat": ["https://fta.ektv.in/live/296/master.m3u8"],
+  "republictv": ["https://fta.ektv.in/live/115/115_0.m3u8"],
+  "sangeetbhojpuri": ["https://cdn.pishow.tv/ott/live/1293/master.m3u8"],
+  "shemaroojosh": ["https://mumt04.tangotv.in/m18aqlK4SHEMAROOJOSH/tracks-v1a1/mono.m3u8"],
+  "shemarooumang": ["https://fta.ektv.in/live/258/master.m3u8"],
+  "sonymax": ["https://drk6xq0vhn.gpcdn.net/hls/set_max_hd_x9yw3tq7lm1rv5k.m3u8"],
+  "themovieclub2": ["https://cc-el8oh7stk6uz8.akamaized.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-el8oh7stk6uz8/da024f5d-822c-45b6-b087-7bc55fa04ed9/3.m3u8"],
+  "timesnownavbharat": ["https://streams.tangotv.in/TIMESNOWNAVBHARAT/ORIGIN/index.m3u8"],
+  "trtworld": ["https://tv-trtworld.medya.trt.com.tr/master.m3u8"],
+  "tv9bangla": ["https://dyjmyiv3bp2ez.cloudfront.net/pub-iotv9banaen8yq/liveabr/pub-iotv9banaen8yq/live_720p/chunks.m3u8"],
+  "tv9bharatvarsh": ["https://dyjmyiv3bp2ez.cloudfront.net/pub-iotv9hinjzgtpe/liveabr/pub-iotv9hinjzgtpe/live_720p/chunks.m3u8"],
+  "tvoneuk": ["https://app.ncare.live/live-orgin/tvoneuksni.stream/playlist.m3u8"],
+  "wion": ["https://amg01412-xiaomiasia-zeewion-xiaomi-nkzot.amagi.tv/playlist/amg01412-xiaomiasia-zeewion-xiaomi/playlist.m3u8", "https://d7x8z4yuq42qn.cloudfront.net/index_7.m3u8"],
+  "yrfmusic": ["https://amg01412-xiaomiasia-yrfmusic-xiaomi-1rmk2.amagi.tv/playlist/amg01412-xiaomiasia-yrfmusic-xiaomi/playlist.m3u8"],
+  "zee24ghanta": ["https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01412-xiaomiasia-zee24ghantaa-xiaomi/playlist.m3u8"],
+  "zeebangla": ["https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/in/YuppTV/ZeeBanglaHD.m3u8"],
+  "zeenews": ["https://amg01412-xiaomiasia-zeenews-xiaomi-nkeug.amagi.tv/playlist/amg01412-xiaomiasia-zeenews-xiaomi/playlist.m3u8"]
+};
+
 /* RAW rows: [key, name, nameBn, category, logoUrl, streamUrls, working, speedMs, featured, sort] */
 var baseChannels = RAW.map(function (r) {
   return {
     key: r[0], name: r[1], nameBn: r[2] || "", category: r[3],
-    logoUrl: r[4] || "", streamUrls: r[5] || [],
+    logoUrl: r[4] || "",
+    streamUrls: (function () {
+      var urls = (r[5] || []).slice();
+      (EXTRA_FAST_SERVERS[r[0]] || []).forEach(function (u) {
+        if (urls.indexOf(u) === -1) { if (isBdHost(u)) urls.unshift(u); else urls.push(u); }
+      });
+      return urls;
+    })(),
     working: r[6] === 1, speedMs: r[7], featured: r[8] === 1, sort: r[9] || 0,
     enabled: true
   };
@@ -1361,7 +1453,7 @@ function renderNow() {
   $("nowName").innerHTML = esc(selected.name) +
     (selected.nameBn ? '<span class="bn">' + esc(selected.nameBn) + "</span>" : "");
   $("nowMeta").textContent = (CATEGORY_BN[selected.category] || "অন্যান্য") + " · IP লাইভ স্ট্রিম" +
-    (selected.streamUrls.length > 1 ? " · " + bn(selected.streamUrls.length) + "টি সার্ভার" : "");
+    (selected.streamUrls.length > 1 ? " · ⚡" + bn(selected.streamUrls.length) + "টি ফাস্ট সার্ভার" : "");
   var fav = favorites.has(selected.key);
   var btn = $("nowFav");
   btn.innerHTML = starSvg(fav);
@@ -1392,6 +1484,7 @@ var serverIdx = 0;
 var serverTotal = 0;
 var attempt = 0;
 var loadStartedAt = 0;
+var loadPhase = "";   /* Bangla status: racing / switching / which server */
 var elapsedTimer = null;
 
 var gen = 0;               /* increments per channel/attempt; stale callbacks check it */
@@ -1478,13 +1571,17 @@ function updatePlayerUi() {
       : playerState === "loading" ? "none" : "paused");
   }
 }
+function serverKind(url) {
+  return isBdHost(url) ? "বাংলাদেশি সার্ভার" : "CDN সার্ভার";
+}
 function updateLoadingText() {
   if (!selected) return;
   var elapsed = Math.max(0, Math.floor((Date.now() - loadStartedAt) / 1000));
   $("loadingText").textContent = selected.name + " লোড হচ্ছে… " + bn(elapsed) + " সেকেন্ড" +
-    (serverTotal > 1 ? " · দ্রুততম সার্ভার খোঁজা হচ্ছে (" + bn(serverIdx + 1) + "/" + bn(serverTotal) + ")" : "");
+    (loadPhase ? " · " + loadPhase : "") +
+    (serverTotal > 1 ? " (" + bn(serverIdx + 1) + "/" + bn(serverTotal) + ")" : "");
   var bar = $("loadBar");
-  bar.style.width = Math.min(100, (elapsed / 12) * 100) + "%";
+  bar.style.width = Math.min(100, (elapsed / 8) * 100) + "%";
   $("loadProgress").setAttribute("aria-valuenow", String(Math.min(elapsed, 12)));
 }
 function startElapsed() {
@@ -1516,6 +1613,7 @@ function failOver(reason) {
   if (reason) errorReason = reason;
   if (queuePos + 1 < queue.length) {
     queuePos += 1;
+    loadPhase = "⚡ ধীর সার্ভার বাদ — পরের দ্রুত সার্ভার চেষ্টা হচ্ছে";
     startServer(queue[queuePos]);
   } else {
     playerState = "error";
@@ -1524,7 +1622,7 @@ function failOver(reason) {
 }
 function armDeadline(ms) {
   if (deadlineTimer) clearTimeout(deadlineTimer);
-  var remainingCap = 14000 - (Date.now() - serverStartedAt);
+  var remainingCap = 12000 - (Date.now() - serverStartedAt);
   if (remainingCap <= 0) {
     if (!userPaused) failOver("সার্ভার সাড়া দেয়নি — স্ট্রিম লোড হতে বেশি সময় লাগছে।");
     return;
@@ -1625,9 +1723,12 @@ function startServer(src) {
   needsTap = false;
   destroyHls();
   video.removeAttribute("src");
+  if (!loadPhase || loadPhase.indexOf("বাদ") === -1) {
+    loadPhase = "⚡ " + serverKind(src) + " থেকে চালু হচ্ছে";
+  }
   startElapsed();
   updatePlayerUi();
-  armDeadline(7000);
+  armDeadline(6000);
 
   var nativeSupported = Boolean(video.canPlayType && video.canPlayType("application/vnd.apple.mpegurl"));
   var hlsSupported = typeof window.Hls !== "undefined" && window.Hls.isSupported();
@@ -1639,38 +1740,40 @@ function startServer(src) {
   } else if (hlsSupported) {
     hls = new window.Hls({
       enableWorker: false, /* blob workers can be blocked in some WebViews */
-      startLevel: 0,
-      abrEwmaDefaultEstimate: 700000,
+      startLevel: 0, /* lowest quality first = fastest first frame, ABR ramps up */
+      abrEwmaDefaultEstimate: 500000,
       testBandwidth: false,
       startFragPrefetch: true,
       capLevelToPlayerSize: true,
-      maxBufferLength: 30,
-      maxMaxBufferLength: 60,
-      backBufferLength: 15,
-      liveSyncDurationCount: 3,
-      liveMaxLatencyDurationCount: 8,
+      capLevelOnFPSDrop: true,
+      maxBufferLength: 18,       /* small buffer: start sooner, stay near live edge */
+      maxMaxBufferLength: 36,
+      maxBufferSize: 30 * 1000 * 1000,
+      backBufferLength: 8,
+      liveSyncDurationCount: 2,
+      liveMaxLatencyDurationCount: 6,
       maxLiveSyncPlaybackRate: 1.5,
-      manifestLoadingTimeOut: 6000,
+      manifestLoadingTimeOut: 5000,
       manifestLoadingMaxRetry: 1,
-      manifestLoadingRetryDelay: 400,
-      levelLoadingTimeOut: 6000,
-      levelLoadingMaxRetry: 2,
-      levelLoadingRetryDelay: 400,
-      fragLoadingTimeOut: 12000,
+      manifestLoadingRetryDelay: 300,
+      levelLoadingTimeOut: 5000,
+      levelLoadingMaxRetry: 1,
+      levelLoadingRetryDelay: 300,
+      fragLoadingTimeOut: 8000,
       fragLoadingMaxRetry: 2,
-      fragLoadingRetryDelay: 400
+      fragLoadingRetryDelay: 300
     });
     var myHls = hls;
     hls.loadSource(src);
     hls.attachMedia(video);
     hls.on(window.Hls.Events.MANIFEST_PARSED, function () {
       if (myGen !== gen || hls !== myHls) return;
-      armDeadline(6000);
+      armDeadline(5000);
       tryPlay();
     });
     hls.on(window.Hls.Events.FRAG_LOADED, function () {
       if (myGen !== gen || hls !== myHls || hasPlayed) return;
-      armDeadline(5000);
+      armDeadline(4000);
     });
     hls.on(window.Hls.Events.ERROR, function (_event, data) {
       if (!data.fatal || myGen !== gen || hls !== myHls) return;
@@ -1699,28 +1802,54 @@ function startServer(src) {
 }
 
 /* Fastest-server race: fetch the playlists of the top candidates
-   (including Bangladesh-hosted CDNs) in parallel from this phone and
-   play whichever answers first; the rest stay as ordered fallbacks. */
+   (Bangladesh-hosted CDNs first) in parallel from this phone and play
+   whichever answers first with a real playlist; the rest stay as
+   ordered fallbacks. A non-BD winner waits a short grace window so a
+   Bangladesh server answering almost as fast still wins — it will
+   usually buffer less for viewers in BD. Actual speed still depends
+   on the viewer's connection and the server itself. */
+function serverScore(url, idx) {
+  var score = idx; /* keep the curated order as the tie-breaker */
+  if (isBdHost(url)) score -= 100;
+  if (/gpcdn\.net|aynaott\.com/.test(url)) score -= 20;      /* BDIX-edge CDNs */
+  if (/ncare\.live|jagobd\.com\.bd/.test(url)) score -= 15;
+  if (/token=|[?&]e=\d+/.test(url)) score += 40;              /* expiring signed URL */
+  if (/\.ts(\?|$)/.test(url)) score += 60;                    /* raw segment, no playlist */
+  if (/pages\.dev|workers\.dev/.test(url)) score += 10;       /* proxy hop */
+  if (/raw\.githubusercontent\.com/.test(url)) score += 15;   /* static wrapper playlist */
+  if (/mono(\.ts)?\.m3u8|tracks-v1a1/.test(url)) score -= 5;  /* single variant: one less fetch */
+  return score;
+}
+function sortedServers(urls) {
+  return urls.map(function (u, i) { return { u: u, s: serverScore(u, i) }; })
+    .sort(function (a, b) { return a.s - b.s; })
+    .map(function (x) { return x.u; });
+}
 function raceAndStart(urls, myGen) {
   if (urls.length === 1) { queue = urls.slice(); queuePos = 0; startServer(queue[0]); return; }
-  var candidates = [];
-  function addCandidate(u) {
-    if (candidates.length < 6 && candidates.indexOf(u) === -1) candidates.push(u);
-  }
-  urls.slice(0, 3).forEach(addCandidate);
-  urls.filter(function (u) { return isBdHost(u) && u.indexOf("token=") === -1; }).forEach(addCandidate);
-  urls.forEach(addCandidate);
+  loadPhase = "⚡ " + bn(Math.min(urls.length, 8)) + "টি সার্ভার একসাথে পরীক্ষা হচ্ছে — দ্রুততমটাই চলবে";
+  updateLoadingText();
+  var candidates = urls.filter(function (u) { return !/\.ts(\?|$)/.test(u); }).slice(0, 8);
+  if (candidates.length === 0) { queue = urls.slice(); queuePos = 0; startServer(queue[0]); return; }
 
   var settled = false;
   var pending = candidates.length;
-  var timer = setTimeout(function () { finish(null); }, 4000);
+  var raceStartedAt = Date.now();
+  var firstWinner = null;
+  var graceTimer = null;
+  var timer = setTimeout(function () { finish(firstWinner); }, 3000);
   function finish(winner) {
     if (settled) return;
     settled = true;
     clearTimeout(timer);
+    if (graceTimer) clearTimeout(graceTimer);
     raceControllers.forEach(function (c) { try { c.abort(); } catch (e) { /* ignore */ } });
     raceControllers = [];
     if (myGen !== gen) return;
+    if (winner) {
+      loadPhase = "⚡ দ্রুততম " + serverKind(winner) + " পাওয়া গেছে (" +
+        bn(Math.max(0.1, Math.round((Date.now() - raceStartedAt) / 100) / 10)) + " সেকেন্ডে) — চালু হচ্ছে";
+    }
     queue = winner ? [winner].concat(urls.filter(function (u) { return u !== winner; })) : urls.slice();
     queuePos = 0;
     startServer(queue[0]);
@@ -1728,27 +1857,57 @@ function raceAndStart(urls, myGen) {
   candidates.forEach(function (u) {
     var controller = null;
     try { controller = new AbortController(); raceControllers.push(controller); } catch (e) { /* ignore */ }
-    var abortTimer = controller ? setTimeout(function () { try { controller.abort(); } catch (e) { /* ignore */ } }, 4000) : null;
+    var abortTimer = controller ? setTimeout(function () { try { controller.abort(); } catch (e) { /* ignore */ } }, 3000) : null;
     fetch(u, { mode: "cors", credentials: "omit", cache: "no-store", signal: controller ? controller.signal : undefined })
       .then(function (res) {
         if (abortTimer) clearTimeout(abortTimer);
         return res.ok ? res.text().catch(function () { return ""; }) : "";
       })
       .then(function (text) {
-        if (text.indexOf("#EXTM3U") !== -1) finish(u);
-        else { pending -= 1; if (pending === 0) finish(null); }
+        var playable = text.indexOf("#EXTM3U") !== -1 &&
+          (text.indexOf("#EXTINF") !== -1 || text.indexOf("#EXT-X-STREAM-INF") !== -1 ||
+           /\.m3u8|\.ts/.test(text));
+        if (playable) {
+          if (isBdHost(u)) { finish(u); return; }
+          if (!firstWinner) {
+            firstWinner = u;
+            /* brief grace for a BD server that is about to answer */
+            graceTimer = setTimeout(function () { finish(firstWinner); }, 400);
+          }
+        }
+        pending -= 1;
+        if (pending === 0) finish(firstWinner);
       })
       .catch(function () {
         if (abortTimer) clearTimeout(abortTimer);
-        pending -= 1; if (pending === 0) finish(null);
+        pending -= 1;
+        if (pending === 0) finish(firstWinner);
       });
   });
 }
 
 function channelUrls(channel) {
   /* https only: http streams are mixed-content blocked on https pages.
-     The server that played last time on this phone goes first. */
-  var https = channel.streamUrls.filter(function (u) { return u.indexOf("https://") === 0; }).slice(0, 8);
+     Servers are score-sorted (Bangladesh-hosted first, signed/proxy
+     last); the server that played last time on this phone goes first
+     of all. Channels short on https servers also get an https-upgrade
+     guess for their named http hosts — the race discards it fast if
+     that host has no working https. */
+  var seen = {};
+  var https = channel.streamUrls.filter(function (u) {
+    if (u.indexOf("https://") !== 0 || seen[u]) return false;
+    seen[u] = true; return true;
+  });
+  if (https.length < 3) {
+    channel.streamUrls.forEach(function (u) {
+      var m = /^http:\/\/([a-z0-9.-]+)(:\d+)?(\/.*)$/i.exec(u);
+      if (!m || m[2]) return; /* named host, no custom port */
+      if (/omxx\.net|aynascope\.net|filex\.me/.test(m[1])) return; /* https known dead */
+      var upgraded = "https://" + m[1] + m[3];
+      if (!seen[upgraded]) { seen[upgraded] = true; https.push(upgraded); }
+    });
+  }
+  https = sortedServers(https).slice(0, 12);
   var good = storeGet(GOOD_PREFIX + channel.key);
   if (good && https.indexOf(good) !== -1) {
     return [good].concat(https.filter(function (u) { return u !== good; }));
@@ -1784,6 +1943,7 @@ function startChannel(channel) {
     return;
   }
   playerState = "loading";
+  loadPhase = "";
   startElapsed();
   updatePlayerUi();
   updateMediaSession();
@@ -1793,7 +1953,7 @@ function startChannel(channel) {
 function pick(channel, scroll) {
   if (!channel) return;
   userTapped = true;
-  channel.streamUrls.slice(0, 3).forEach(warmStream);
+  channelUrls(channel).slice(0, 4).forEach(warmStream);
   selected = channel;
   storeSet(LAST_KEY, channel.key);
   renderNow();
@@ -2015,7 +2175,7 @@ function onWaiting() {
   stallTimer = setTimeout(function () {
     if (userPaused) return;
     failOver("স্ট্রিম মাঝপথে আটকে গেছে — পরের সার্ভার চেষ্টা করা হচ্ছে।");
-  }, 12000);
+  }, 9000);
 }
 video.addEventListener("waiting", onWaiting);
 video.addEventListener("stalled", onWaiting);
@@ -2717,7 +2877,8 @@ function listRowHtml(c, i) {
     : c.working
       ? '<span class="tag live list-badge"><span class="live-dot"></span>LIVE</span>'
       : '<span class="tag down list-badge">বন্ধ হতে পারে</span>';
-  var sub = (c.nameBn ? c.nameBn + " · " : "") + (CATEGORY_BN[c.category] || "অন্যান্য");
+  var sub = (c.nameBn ? c.nameBn + " · " : "") + (CATEGORY_BN[c.category] || "অন্যান্য") +
+    (c.streamUrls.length > 1 ? " · ⚡" + bn(c.streamUrls.length) + " সার্ভার" : "");
   return '<li class="list-item' + (active ? " active" : "") + '">' +
     '<button type="button" class="list-row" data-pick="' + esc(c.key) + '" aria-label="' + esc(c.name) + ' লাইভ দেখুন"' +
     (active ? ' aria-current="true"' : "") + ">" +
@@ -2795,7 +2956,7 @@ function warmFromEvent(e) {
   var pickBtn = e.target.closest && e.target.closest("[data-pick]");
   if (!pickBtn) return;
   var c = byKey[pickBtn.getAttribute("data-pick")];
-  if (c) c.streamUrls.slice(0, 3).forEach(warmStream);
+  if (c) channelUrls(c).slice(0, 4).forEach(warmStream);
 }
 
 $("listBtn").addEventListener("click", function () { openList($("listBtn")); });
@@ -2828,6 +2989,7 @@ $("listArea").addEventListener("click", function (e) {
 });
 $("listArea").addEventListener("pointerdown", warmFromEvent);
 $("listArea").addEventListener("mouseover", warmFromEvent);
+$("listArea").addEventListener("focusin", warmFromEvent);
 $("listMoreBtn").addEventListener("click", function () {
   listVisible += 90;
   renderList();
@@ -2864,6 +3026,9 @@ selected = (remembered && remembered.working ? remembered : null) ||
   channels.filter(function (c) { return c.working; })[0] ||
   channels[0];
 
+["https://owrcovcrpy.gpcdn.net", "https://tvsen5.aynaott.com", "https://tvsen6.aynaott.com",
+ "https://tvsen7.aynaott.com", "https://app.ncare.live", "https://app24.jagobd.com.bd"]
+  .forEach(function (o) { preconnect(o + "/"); });
 channels.slice(0, 8).forEach(function (c) {
   var first = c.streamUrls.filter(function (u) { return u.indexOf("https://") === 0; })[0];
   if (first) preconnect(first);
