@@ -978,6 +978,40 @@ header.site{gap:.45rem;padding-top:.45rem;padding-bottom:.25rem}
   .list-title{font-size:1.05rem}
 }
 
+/* ===== owner ads (added from the admin panel) ===== */
+.ad-slot{max-width:40rem;margin:.45rem auto 0}
+.ad-slot[hidden]{display:none}
+.ad-slot-head{margin-top:.35rem}
+@media(max-width:640px){.ad-slot{width:88%}.ad-slot-head{width:auto}}
+.ad-banner{
+  position:relative;margin-bottom:.45rem;border-radius:.7rem;overflow:hidden;
+  border:1px solid rgba(212,175,55,.45);background:#171110;
+  box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 18px rgba(212,175,55,.14);
+}
+.ad-banner a{display:block;text-decoration:none;color:var(--text)}
+.ad-banner img{display:block;width:100%;height:auto;max-height:8.5rem;object-fit:cover;background:#241a16}
+.ad-label{
+  position:absolute;top:.4rem;left:.4rem;z-index:2;padding:.1rem .45rem;border-radius:.35rem;
+  background:rgba(7,5,5,.78);color:#f9e79f;font-size:.68rem;font-weight:700;letter-spacing:.04em;
+  border:1px solid rgba(212,175,55,.55);pointer-events:none;
+}
+.ad-close{
+  position:absolute;top:.35rem;right:.35rem;z-index:2;width:1.9rem;height:1.9rem;min-height:1.9rem;
+  display:flex;align-items:center;justify-content:center;border-radius:50%;
+  border:1px solid rgba(212,175,55,.55);background:rgba(7,5,5,.78);color:#faf3e3;
+  font-size:.85rem;font-weight:700;line-height:1;
+}
+.ad-title{padding:.4rem .65rem;font-size:.86rem;font-weight:700;line-height:1.35rem;color:var(--text)}
+.admin-quick{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1rem}
+@media(max-width:480px){.admin-quick{grid-template-columns:1fr}}
+.admin-quick .admin-primary{width:100%}
+.ad-thumb{
+  flex:none;width:5.2rem;height:3.1rem;object-fit:cover;border-radius:.5rem;
+  border:1px solid rgba(212,175,55,.4);background:#241a16;
+}
+.ad-preview{margin:.2rem 0 .9rem}
+.ad-preview .ad-banner{margin-bottom:0}
+
 </style>
 </head>
 <body>
@@ -999,6 +1033,8 @@ header.site{gap:.45rem;padding-top:.45rem;padding-bottom:.25rem}
     </button>
   </div>
 </header>
+
+<div class="wrap"><div class="ad-slot ad-slot-head" id="adSlotHeader" hidden></div></div>
 
 <div class="list-overlay" id="listOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="listTitle">
   <div class="list-panel">
@@ -1026,6 +1062,7 @@ header.site{gap:.45rem;padding-top:.45rem;padding-bottom:.25rem}
 
 <div class="sticky">
   <div class="wrap">
+    <div class="ad-slot" id="adSlotAbove" hidden></div>
     <div class="player-frame">
       <video id="video" controls playsinline preload="auto" aria-label="লাইভ ভিডিও"></video>
       <span class="live-badge" id="liveBadge" hidden aria-hidden="true"><span class="live-dot"></span>LIVE</span>
@@ -1084,6 +1121,7 @@ header.site{gap:.45rem;padding-top:.45rem;padding-bottom:.25rem}
       </div>
       <button type="button" class="icon-btn" id="nowFav" aria-pressed="false" aria-label="প্রিয়তে যোগ করুন"></button>
     </div>
+    <div class="ad-slot" id="adSlotBelow" hidden></div>
   </div>
 </div>
 
@@ -1097,8 +1135,22 @@ header.site{gap:.45rem;padding-top:.45rem;padding-bottom:.25rem}
       </div>
       <h2 class="admin-title" id="adminLockTitle">অ্যাডমিন প্যানেল</h2>
 
+      <form id="adminKeyForm" hidden>
+        <p class="admin-sub">এই প্যানেল শুধু ওয়েবসাইটের মালিকের জন্য। প্রথমে মালিকের <b>সিক্রেট কী</b> দিন — সঠিক সিক্রেট কী ছাড়া পাসওয়ার্ড তৈরি, লগইন বা ড্যাশবোর্ডে ঢোকা যাবে না।</p>
+        <label class="admin-field"><span>সিক্রেট কী</span>
+          <span class="pw-wrap"><input type="password" id="secretKeyInput" aria-label="মালিকের সিক্রেট কী" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+          <button type="button" class="pw-toggle" data-toggle-pw="secretKeyInput">দেখান</button></span>
+        </label>
+        <p class="admin-error" id="secretKeyError" role="alert" hidden></p>
+        <button type="submit" class="admin-primary" id="secretKeySubmit">সিক্রেট কী যাচাই করুন</button>
+        <div class="admin-linkrow">
+          <span></span>
+          <button type="button" class="admin-textbtn" id="adminCloseBtn0">বন্ধ করুন</button>
+        </div>
+      </form>
+
       <form id="adminSetForm" hidden>
-        <p class="admin-sub">প্রথমবারের জন্য নিজের অ্যাডমিন পাসওয়ার্ড তৈরি করুন। কমপক্ষে ৬ অক্ষর দিন — এই পাসওয়ার্ড দিয়েই পরে লগইন করতে হবে।</p>
+        <p class="admin-sub">সিক্রেট কী যাচাই হয়েছে। প্রথমবারের জন্য নিজের অ্যাডমিন পাসওয়ার্ড তৈরি করুন। কমপক্ষে ৬ অক্ষর দিন — পরে প্রতিবার সিক্রেট কী ও এই পাসওয়ার্ড দুটোই লাগবে।</p>
         <label class="admin-field"><span>নতুন পাসওয়ার্ড</span>
           <span class="pw-wrap"><input type="password" id="setPw1" aria-label="নতুন পাসওয়ার্ড" autocomplete="new-password" minlength="6" required>
           <button type="button" class="pw-toggle" data-toggle-pw="setPw1">দেখান</button></span>
@@ -1112,7 +1164,7 @@ header.site{gap:.45rem;padding-top:.45rem;padding-bottom:.25rem}
       </form>
 
       <form id="adminLoginForm" hidden>
-        <p class="admin-sub">অ্যাডমিন পাসওয়ার্ড দিয়ে লগইন করুন।</p>
+        <p class="admin-sub">সিক্রেট কী যাচাই হয়েছে। এখন অ্যাডমিন পাসওয়ার্ড দিয়ে লগইন করুন।</p>
         <label class="admin-field"><span>পাসওয়ার্ড</span>
           <span class="pw-wrap"><input type="password" id="loginPw" aria-label="অ্যাডমিন পাসওয়ার্ড" autocomplete="current-password" required>
           <button type="button" class="pw-toggle" data-toggle-pw="loginPw">দেখান</button></span>
@@ -1128,10 +1180,16 @@ header.site{gap:.45rem;padding-top:.45rem;padding-bottom:.25rem}
       <div id="adminResetView" hidden>
         <p class="admin-sub">পাসওয়ার্ড রিসেট</p>
         <div class="admin-warn">
+          রিসেট করতে মালিকের <b>সিক্রেট কী</b> আবার দিতে হবে — সিক্রেট কী ছাড়া রিসেট হবে না।
           রিসেট করলে এই ব্রাউজারে সেভ করা <b>অ্যাডমিন পাসওয়ার্ড</b> এবং <b>সব অ্যাডমিন পরিবর্তন</b>
           (যোগ/সম্পাদনা/মুছে ফেলা/বন্ধ করা চ্যানেল) মুছে যাবে এবং চ্যানেল তালিকা আগের মতো হয়ে যাবে।
           প্রিয় তালিকা মুছবে না। এই কাজ ফেরানো যাবে না।
         </div>
+        <label class="admin-field"><span>সিক্রেট কী আবার দিন</span>
+          <span class="pw-wrap"><input type="password" id="resetKeyInput" aria-label="রিসেটের জন্য মালিকের সিক্রেট কী" autocomplete="off" autocapitalize="none" spellcheck="false">
+          <button type="button" class="pw-toggle" data-toggle-pw="resetKeyInput">দেখান</button></span>
+        </label>
+        <p class="admin-error" id="resetError" role="alert" hidden></p>
         <p style="margin:0 0 1rem">
           <button type="button" class="toggle-btn" id="resetConfirmToggle" aria-pressed="false">
             <span class="dot" aria-hidden="true"></span>আমি বুঝেছি, সব মুছে রিসেট করতে চাই
@@ -1144,7 +1202,7 @@ header.site{gap:.45rem;padding-top:.45rem;padding-bottom:.25rem}
         </div>
       </div>
 
-      <p class="admin-note" id="adminLockNote">অ্যাডমিন পরিবর্তন শুধু এই ব্রাউজার/ডিভাইসেই সেভ থাকে — অন্য দর্শকের কাছে যাবে না।</p>
+      <p class="admin-note" id="adminLockNote">শুধু মালিকের সিক্রেট কী ও পাসওয়ার্ড দিয়েই অ্যাডমিনে ঢোকা যাবে। অ্যাডমিন পরিবর্তন শুধু এই ব্রাউজার/ডিভাইসেই সেভ থাকে — অন্য দর্শকের কাছে যাবে না।</p>
       <div class="admin-linkrow" id="adminSetCloseRow" hidden>
         <span></span>
         <button type="button" class="admin-textbtn" id="adminCloseBtn3">বন্ধ করুন</button>
@@ -1315,6 +1373,106 @@ function loadAdminChanges() {
 }
 var adminChanges = loadAdminChanges();
 function saveAdminChanges() { storeSet(ADMIN_CHANGES_KEY, JSON.stringify(adminChanges)); }
+
+/* Owner ads (this browser only, managed from the admin panel):
+   image banner + https link at a chosen position. Only https image
+   and link URLs are accepted; title is plain text, never HTML. */
+var ADS_KEY = "bd-live-tv:ads-v1";
+var AD_POSITIONS = {
+  header: "হেডারের নিচে",
+  above: "প্লেয়ারের উপরে",
+  below: "প্লেয়ারের নিচে"
+};
+var dismissedAds = {};   /* ad id -> true, for this page session only */
+function validHttpsUrl(value) {
+  try {
+    var u = new URL(String(value || "").trim());
+    return u.protocol === "https:" ? u.href : "";
+  } catch (e) { return ""; }
+}
+function sanitizeAd(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  var imageUrl = validHttpsUrl(raw.imageUrl);
+  var linkUrl = validHttpsUrl(raw.linkUrl);
+  if (!imageUrl || !linkUrl) return null;
+  return {
+    id: String(raw.id || ("ad-" + Date.now().toString(36))),
+    title: String(raw.title || "").trim().slice(0, 120),
+    imageUrl: imageUrl,
+    linkUrl: linkUrl,
+    position: AD_POSITIONS[raw.position] ? raw.position : "below",
+    enabled: raw.enabled !== false,
+    createdAt: Number(raw.createdAt) || Date.now()
+  };
+}
+function loadAds() {
+  try {
+    var raw = JSON.parse(storeGet(ADS_KEY) || "null");
+    if (Array.isArray(raw)) {
+      return raw.map(sanitizeAd).filter(Boolean);
+    }
+  } catch (e) { /* ignore corrupt data */ }
+  return [];
+}
+var ads = loadAds();
+function saveAds() { storeSet(ADS_KEY, JSON.stringify(ads)); }
+
+function buildAdBanner(ad, withClose) {
+  var box = document.createElement("div");
+  box.className = "ad-banner";
+  var link = document.createElement("a");
+  link.href = ad.linkUrl;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.setAttribute("aria-label", (ad.title || "বিজ্ঞাপন") + " — নতুন ট্যাবে খুলবে");
+  var img = document.createElement("img");
+  img.src = ad.imageUrl;
+  img.alt = ad.title || "বিজ্ঞাপন";
+  img.loading = "lazy";
+  img.decoding = "async";
+  img.addEventListener("error", function () { box.remove(); });
+  link.appendChild(img);
+  if (ad.title) {
+    var title = document.createElement("div");
+    title.className = "ad-title";
+    title.textContent = ad.title;
+    link.appendChild(title);
+  }
+  var label = document.createElement("span");
+  label.className = "ad-label";
+  label.textContent = "বিজ্ঞাপন";
+  box.appendChild(link);
+  box.appendChild(label);
+  if (withClose) {
+    var close = document.createElement("button");
+    close.type = "button";
+    close.className = "ad-close";
+    close.textContent = "✕";
+    close.setAttribute("aria-label", "বিজ্ঞাপনটি বন্ধ করুন");
+    close.addEventListener("click", function () {
+      dismissedAds[ad.id] = true;
+      renderAds();
+    });
+    box.appendChild(close);
+  }
+  return box;
+}
+function renderAds() {
+  var slots = {
+    header: document.getElementById("adSlotHeader"),
+    above: document.getElementById("adSlotAbove"),
+    below: document.getElementById("adSlotBelow")
+  };
+  Object.keys(slots).forEach(function (pos) {
+    var slot = slots[pos];
+    if (!slot) return;
+    slot.innerHTML = "";
+    ads.filter(function (ad) {
+      return ad.enabled && ad.position === pos && !dismissedAds[ad.id];
+    }).forEach(function (ad) { slot.appendChild(buildAdBanner(ad, true)); });
+    slot.hidden = slot.children.length === 0;
+  });
+}
 
 var allChannels = [];   /* every channel incl. disabled (admin view) */
 var channels = [];      /* enabled channels shown to viewers */
@@ -2223,22 +2381,37 @@ window.addEventListener("online", function () {
   if ((hasPlayed || wasPlaying) && (video.paused || video.readyState < 3)) resumePlayback();
 });
 
-/* ---------------- admin panel (password protected, this browser only) ----------------
-   First visit: the owner sets their own password (min 6 chars, twice).
-   Only a salted SHA-256 hash is kept in localStorage — never the
-   password itself, and there is no default/backdoor password.
-   5 wrong attempts lock login for ~5 minutes. The dashboard DOM is
-   built only after a successful login and cleared on lock/logout,
-   so no admin controls exist before login. Channel changes persist
-   in localStorage and apply to the list immediately on this device. */
+/* ---------------- admin panel (owner secret key + password) ----------------
+   Entry always requires BOTH, in this order, every time the panel is
+   opened: (1) the owner's secret key, then (2) the admin password.
+   Only the SHA-256 hash of the secret key is embedded below — never
+   the key itself — so nobody else can set a password, log in, reset,
+   or reach the dashboard, even on a fresh browser with no password
+   yet. The secret-key check is kept only in memory for this entry
+   (never stored) and is cleared whenever the panel closes.
+   After the key checks out: first visit the owner sets their own
+   password (min 6 chars, twice); later visits log in with it. Only
+   a salted SHA-256 hash of the password is kept in localStorage —
+   never the password itself, and there is no default/backdoor.
+   5 wrong secret keys (or 5 wrong passwords) lock that step for
+   ~5 minutes. Password reset also demands the secret key again.
+   The dashboard DOM is built only after both checks pass and is
+   cleared on lock/logout, so no admin controls exist before that.
+   Channel changes persist in localStorage on this device only. */
 
+var OWNER_SECRET_KEY_HASH = "c684bc073da86bcdad232c65ef1b182bae3165753e6d2837118d65812e2714a3";
 var ADMIN_AUTH_KEY = "bd-live-tv:admin-auth-v1";
 var ADMIN_LOCK_KEY = "bd-live-tv:admin-lockout-v1";
+var ADMIN_KEY_LOCK_KEY = "bd-live-tv:admin-key-lockout-v1";
+var secretKeyVerified = false;
 var adminUnlocked = false;
 var adminSearch = "";
 var adminFilter = "all";
 var adminCategory = "all";
 var editingKey = null;
+var editingAdId = null;
+var adFormEnabled = true;
+var deleteAdConfirmId = null;
 var formFeatured = false;
 var deleteConfirmKey = null;
 var restoreConfirm = false;
@@ -2264,6 +2437,16 @@ function hashPassword(password, salt) {
     return bytesToHex(new Uint8Array(buf));
   });
 }
+function verifySecretKey(key) {
+  if (!window.crypto || !crypto.subtle) {
+    return Promise.reject(new Error("no-crypto"));
+  }
+  /* Trim surrounding whitespace; the key itself is case-sensitive. */
+  var data = new TextEncoder().encode(String(key || "").trim());
+  return crypto.subtle.digest("SHA-256", data).then(function (buf) {
+    return bytesToHex(new Uint8Array(buf)) === OWNER_SECRET_KEY_HASH;
+  });
+}
 function makeSalt() {
   var arr = new Uint8Array(16);
   crypto.getRandomValues(arr);
@@ -2280,24 +2463,27 @@ function verifyAdminPassword(password) {
   if (!auth) return Promise.resolve(false);
   return hashPassword(password, auth.salt).then(function (hash) { return hash === auth.hash; });
 }
-function lockState() {
-  var st = loadJson(ADMIN_LOCK_KEY) || {};
+function lockStateFor(storageKey) {
+  var st = loadJson(storageKey) || {};
   var fails = Number(st.fails) || 0;
   var lockedUntil = Number(st.lockedUntil) || 0;
   if (lockedUntil && lockedUntil <= Date.now()) {
     fails = 0; lockedUntil = 0;
-    storeRemove(ADMIN_LOCK_KEY);
+    storeRemove(storageKey);
   }
   return { fails: fails, lockedUntil: lockedUntil };
 }
-function recordFailedLogin() {
-  var st = lockState();
+function recordFailedAttempt(storageKey) {
+  var st = lockStateFor(storageKey);
   st.fails += 1;
   if (st.fails >= 5) st.lockedUntil = Date.now() + 5 * 60 * 1000;
-  storeSet(ADMIN_LOCK_KEY, JSON.stringify(st));
+  storeSet(storageKey, JSON.stringify(st));
   return st;
 }
+function lockState() { return lockStateFor(ADMIN_LOCK_KEY); }
+function recordFailedLogin() { return recordFailedAttempt(ADMIN_LOCK_KEY); }
 function clearFailedLogins() { storeRemove(ADMIN_LOCK_KEY); }
+function clearFailedKeys() { storeRemove(ADMIN_KEY_LOCK_KEY); }
 
 function showAdminError(id, msg) {
   var el = $(id);
@@ -2316,50 +2502,79 @@ function updateLockoutUi() {
   }
   return locked;
 }
+function updateKeyLockoutUi() {
+  var st = lockStateFor(ADMIN_KEY_LOCK_KEY);
+  var locked = st.lockedUntil > Date.now();
+  var btn = $("secretKeySubmit");
+  if (btn) btn.disabled = locked;
+  if (locked) {
+    var mins = Math.max(1, Math.ceil((st.lockedUntil - Date.now()) / 60000));
+    showAdminError("secretKeyError", "অনেকবার ভুল সিক্রেট কী দেওয়া হয়েছে। নিরাপত্তার জন্য প্রায় " +
+      bn(mins) + " মিনিট পর আবার চেষ্টা করুন।");
+  }
+  return locked;
+}
 function showAdminLock(mode) {
-  /* mode: "set" | "login" | "reset" (default: set if no password yet) */
-  if (!mode) mode = adminAuth() ? "login" : "set";
+  /* mode: "key" | "set" | "login" | "reset". Without a verified secret
+     key for this entry, every mode collapses to the key step — the
+     password set/login/reset screens are unreachable without it. */
+  if (!secretKeyVerified) mode = "key";
+  else if (!mode || mode === "key") mode = adminAuth() ? "login" : "set";
   $("adminLock").hidden = false;
   $("adminDash").innerHTML = "";
+  $("adminKeyForm").hidden = mode !== "key";
   $("adminSetForm").hidden = mode !== "set";
   $("adminLoginForm").hidden = mode !== "login";
   $("adminResetView").hidden = mode !== "reset";
   $("adminSetCloseRow").hidden = mode !== "set";
   showAdminError("setPwError", "");
+  showAdminError("resetError", "");
   if (mode !== "login") showAdminError("loginError", "");
+  if (mode !== "key") showAdminError("secretKeyError", "");
   resetConfirmed = false;
   $("resetConfirmToggle").setAttribute("aria-pressed", "false");
   $("resetBtn").disabled = true;
   if (lockTimer) { clearInterval(lockTimer); lockTimer = null; }
-  if (mode === "login") {
+  if (mode === "key") {
+    updateKeyLockoutUi();
+    lockTimer = setInterval(updateKeyLockoutUi, 15000);
+  } else if (mode === "login") {
     updateLockoutUi();
     lockTimer = setInterval(updateLockoutUi, 15000);
   }
-  var first = mode === "set" ? $("setPw1") : mode === "login" ? $("loginPw") : $("resetConfirmToggle");
+  var first = mode === "key" ? $("secretKeyInput")
+    : mode === "set" ? $("setPw1")
+    : mode === "login" ? $("loginPw") : $("resetKeyInput");
   setTimeout(function () { try { first.focus(); } catch (e) { /* ignore */ } }, 60);
 }
 function openAdmin() {
+  /* Every entry starts from zero: secret key first, then password. */
+  secretKeyVerified = false;
+  adminUnlocked = false;
   $("adminOverlay").hidden = false;
   document.body.style.overflow = "hidden";
-  if (adminUnlocked) { buildDashboard(); }
-  else { showAdminLock(); }
+  showAdminLock("key");
   $("adminOverlay").scrollTop = 0;
 }
 function closeAdmin() {
-  /* Closing always locks: the dashboard is removed from the page. */
+  /* Closing always locks: dashboard removed, key check forgotten. */
+  secretKeyVerified = false;
   adminUnlocked = false;
   editingKey = null;
   deleteConfirmKey = null;
   restoreConfirm = false;
   $("adminDash").innerHTML = "";
+  $("secretKeyInput").value = ""; $("resetKeyInput").value = "";
   $("setPw1").value = ""; $("setPw2").value = ""; $("loginPw").value = "";
   if (lockTimer) { clearInterval(lockTimer); lockTimer = null; }
   $("adminOverlay").hidden = true;
   document.body.style.overflow = "";
 }
 function unlockAdmin() {
+  if (!secretKeyVerified) { showAdminLock("key"); return; }
   adminUnlocked = true;
   clearFailedLogins();
+  clearFailedKeys();
   $("adminLock").hidden = true;
   buildDashboard();
   $("adminOverlay").scrollTop = 0;
@@ -2415,16 +2630,22 @@ function categoryOptions(selectedCat) {
   }).join("");
 }
 function buildDashboard() {
+  /* Dashboard exists only after secret key + password both pass. */
+  if (!secretKeyVerified || !adminUnlocked) { showAdminLock("key"); return; }
   var dash = $("adminDash");
   dash.innerHTML =
     '<div class="admin-head"><div><h2>অ্যাডমিন ড্যাশবোর্ড</h2>' +
-    "<p>চ্যানেল যোগ, সম্পাদনা, বন্ধ/চালু ও ফিচার্ড করুন। পরিবর্তন সঙ্গে সঙ্গে তালিকায় দেখা যাবে।</p></div>" +
+    "<p>চ্যানেল ও বিজ্ঞাপন যোগ, সম্পাদনা, বন্ধ/চালু করুন। পরিবর্তন সঙ্গে সঙ্গে সাইটে দেখা যাবে।</p></div>" +
     '<div class="admin-head-actions">' +
     '<button type="button" class="admin-ghost" id="adminLogoutBtn">লগআউট</button>' +
     '<button type="button" class="admin-ghost" id="adminCloseDashBtn">বন্ধ করুন</button>' +
     "</div></div>" +
     '<div class="admin-stats" id="adminStats"></div>' +
     '<p class="admin-msg" id="adminMsg" role="status" aria-live="polite" hidden></p>' +
+    '<div class="admin-quick">' +
+    '<button type="button" class="admin-primary" id="quickAddChannelBtn">＋ নতুন চ্যানেল যোগ করুন</button>' +
+    '<button type="button" class="admin-primary" id="quickAddAdBtn">＋ বিজ্ঞাপন যোগ করুন</button>' +
+    "</div>" +
 
     '<section class="admin-card"><h3>চ্যানেল তালিকা</h3>' +
     '<div class="admin-tools">' +
@@ -2444,7 +2665,7 @@ function buildDashboard() {
     '<ul class="admin-list" id="adminList"></ul>' +
     '<p class="admin-note" id="adminListNote" style="text-align:left"></p></section>' +
 
-    '<section class="admin-card"><h3 id="afTitle">নতুন চ্যানেল যোগ করুন</h3>' +
+    '<section class="admin-card" id="adminChannelCard"><h3 id="afTitle">নতুন চ্যানেল যোগ করুন</h3>' +
     '<form id="adminChannelForm"><div class="admin-form-grid">' +
     '<label class="admin-field"><span>চ্যানেলের নাম *</span>' +
     '<input type="text" id="afName" placeholder="যেমন: My TV" autocomplete="off" required></label>' +
@@ -2464,6 +2685,33 @@ function buildDashboard() {
     '<button type="submit" class="admin-primary" id="afSaveBtn">চ্যানেল যোগ করুন</button>' +
     '<button type="button" class="admin-ghost" id="afCancelBtn" hidden>সম্পাদনা বাতিল</button>' +
     "</div></form></section>" +
+
+    '<section class="admin-card" id="adminAdsCard"><h3 id="adFormTitle">বিজ্ঞাপন যোগ করুন</h3>' +
+    '<p style="margin:0 0 .9rem;color:var(--dim);line-height:1.55rem">ছবির ব্যানার দিন — দর্শক ব্যানারে চাপ দিলে আপনার লিংক নতুন ট্যাবে খুলবে। শুধু <b>https</b> ছবি ও লিংক চলবে। বিজ্ঞাপন শুধু এই ব্রাউজার/ডিভাইসেই সেভ থাকবে — অন্য দর্শকের কাছে যাবে না।</p>' +
+    '<form id="adminAdForm"><div class="admin-form-grid">' +
+    '<label class="admin-field"><span>বিজ্ঞাপনের শিরোনাম</span>' +
+    '<input type="text" id="adTitle" placeholder="যেমন: আমাদের নতুন অফার" autocomplete="off" maxlength="120"></label>' +
+    '<label class="admin-field"><span>কোথায় দেখাবে</span><select id="adPosition">' +
+    '<option value="header">হেডারের নিচে</option>' +
+    '<option value="above">প্লেয়ারের উপরে</option>' +
+    '<option value="below" selected>প্লেয়ারের নিচে</option>' +
+    "</select></label>" +
+    '<label class="admin-field wide"><span>ব্যানার ছবির URL (https) *</span>' +
+    '<input type="url" id="adImage" placeholder="https://example.com/banner.jpg" autocomplete="off" required></label>' +
+    '<label class="admin-field wide"><span>ক্লিকের লিংক URL (https) *</span>' +
+    '<input type="url" id="adLink" placeholder="https://example.com/offer" autocomplete="off" required></label>' +
+    "</div>" +
+    '<div class="ad-preview" id="adPreview" hidden></div>' +
+    '<p style="margin:.2rem 0 1rem"><button type="button" class="toggle-btn" id="adEnabledBtn" aria-pressed="true">' +
+    '<span class="dot" aria-hidden="true"></span>বিজ্ঞাপন চালু থাকবে</button></p>' +
+    '<p class="admin-error" id="adError" role="alert" hidden></p>' +
+    '<div class="admin-form-actions">' +
+    '<button type="submit" class="admin-primary" id="adSaveBtn">বিজ্ঞাপন যোগ করুন</button>' +
+    '<button type="button" class="admin-ghost" id="adCancelBtn" hidden>সম্পাদনা বাতিল</button>' +
+    "</div></form>" +
+    '<h3 style="margin-top:1.4rem">আমার বিজ্ঞাপন</h3>' +
+    '<ul class="admin-list" id="adminAdList"></ul>' +
+    '<p class="admin-note" id="adminAdListNote" style="text-align:left"></p></section>' +
 
     '<section class="admin-card"><h3>পাসওয়ার্ড বদলান</h3>' +
     '<form id="adminChangePwForm"><div class="admin-form-grid">' +
@@ -2491,9 +2739,13 @@ function buildDashboard() {
   $("adminFilterSelect").value = adminFilter;
   $("adminCategorySelect").value = adminCategory;
   editingKey = null;
+  editingAdId = null;
+  adFormEnabled = true;
+  deleteAdConfirmId = null;
   formFeatured = false;
   renderAdminStats();
   renderAdminList();
+  renderAdminAds();
 }
 function renderAdminStats() {
   var el = $("adminStats");
@@ -2509,6 +2761,140 @@ function renderAdminStats() {
   el.innerHTML = stats.map(function (st) {
     return '<div class="admin-stat"><b>' + bn(st[0]) + "</b><span>" + esc(st[1]) + "</span></div>";
   }).join("");
+}
+function renderAdminAds() {
+  var list = $("adminAdList");
+  if (!list) return;
+  list.innerHTML = "";
+  ads.forEach(function (ad) {
+    var row = document.createElement("li");
+    row.className = "admin-row" + (ad.enabled ? "" : " off");
+    var thumb = document.createElement("img");
+    thumb.className = "ad-thumb";
+    thumb.src = ad.imageUrl;
+    thumb.alt = "";
+    thumb.loading = "lazy";
+    thumb.decoding = "async";
+    row.appendChild(thumb);
+    var main = document.createElement("div");
+    main.className = "admin-row-main";
+    var name = document.createElement("p");
+    name.className = "admin-row-name";
+    name.textContent = ad.title || "(শিরোনাম নেই)";
+    var meta = document.createElement("p");
+    meta.className = "admin-row-meta";
+    meta.textContent = (AD_POSITIONS[ad.position] || "") + " · " + ad.linkUrl;
+    var badges = document.createElement("div");
+    badges.className = "admin-badges";
+    var badge = document.createElement("span");
+    badge.className = "admin-badge" + (ad.enabled ? " live" : " offb");
+    badge.textContent = ad.enabled ? "চালু" : "বন্ধ";
+    badges.appendChild(badge);
+    main.appendChild(name);
+    main.appendChild(meta);
+    main.appendChild(badges);
+    row.appendChild(main);
+    var actions = document.createElement("div");
+    actions.className = "admin-row-actions";
+    [
+      ["edit", "সম্পাদনা", "admin-ghost small"],
+      ["toggle", ad.enabled ? "বন্ধ করুন" : "চালু করুন", "admin-ghost small"],
+      ["delete", deleteAdConfirmId === ad.id ? "নিশ্চিত মুছুন?" : "মুছুন", "admin-ghost small danger"]
+    ].forEach(function (spec) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = spec[2];
+      btn.textContent = spec[1];
+      btn.setAttribute("data-ad-action", spec[0]);
+      btn.setAttribute("data-id", ad.id);
+      if (spec[0] === "toggle") btn.setAttribute("aria-pressed", String(ad.enabled));
+      actions.appendChild(btn);
+    });
+    row.appendChild(actions);
+    list.appendChild(row);
+  });
+  var note = $("adminAdListNote");
+  if (note) {
+    note.textContent = ads.length
+      ? bn(ads.length) + "টি বিজ্ঞাপন সেভ আছে এই ব্রাউজারে।"
+      : "এখনো কোনো বিজ্ঞাপন যোগ করা হয়নি — উপরের ফর্মে ছবি ও লিংক দিয়ে যোগ করুন।";
+  }
+}
+function updateAdPreview() {
+  var box = $("adPreview");
+  if (!box) return;
+  var imageUrl = validHttpsUrl($("adImage").value);
+  var linkUrl = validHttpsUrl($("adLink").value);
+  box.innerHTML = "";
+  if (!imageUrl || !linkUrl) { box.hidden = true; return; }
+  var preview = buildAdBanner({
+    id: "preview",
+    title: $("adTitle").value.trim().slice(0, 120),
+    imageUrl: imageUrl,
+    linkUrl: linkUrl,
+    position: $("adPosition").value,
+    enabled: true
+  }, false);
+  box.appendChild(preview);
+  box.hidden = false;
+}
+function fillAdForm(ad) {
+  editingAdId = ad ? ad.id : null;
+  adFormEnabled = ad ? ad.enabled : true;
+  $("adFormTitle").textContent = ad ? "বিজ্ঞাপন সম্পাদনা করুন" : "বিজ্ঞাপন যোগ করুন";
+  $("adTitle").value = ad ? ad.title : "";
+  $("adPosition").value = ad ? ad.position : "below";
+  $("adImage").value = ad ? ad.imageUrl : "";
+  $("adLink").value = ad ? ad.linkUrl : "";
+  $("adEnabledBtn").setAttribute("aria-pressed", String(adFormEnabled));
+  $("adSaveBtn").textContent = ad ? "পরিবর্তন সেভ করুন" : "বিজ্ঞাপন যোগ করুন";
+  $("adCancelBtn").hidden = !ad;
+  showAdminError("adError", "");
+  updateAdPreview();
+}
+function saveAdForm() {
+  var title = $("adTitle").value.trim().slice(0, 120);
+  var imageUrl = validHttpsUrl($("adImage").value);
+  var linkUrl = validHttpsUrl($("adLink").value);
+  if (!imageUrl) {
+    showAdminError("adError", "ব্যানার ছবির সঠিক https URL দিন — যেমন https://example.com/banner.jpg");
+    return;
+  }
+  if (!linkUrl) {
+    showAdminError("adError", "ক্লিকের সঠিক https লিংক দিন — যেমন https://example.com/offer");
+    return;
+  }
+  var position = AD_POSITIONS[$("adPosition").value] ? $("adPosition").value : "below";
+  if (editingAdId) {
+    var existing = ads.filter(function (a) { return a.id === editingAdId; })[0];
+    if (!existing) { fillAdForm(null); return; }
+    existing.title = title;
+    existing.imageUrl = imageUrl;
+    existing.linkUrl = linkUrl;
+    existing.position = position;
+    existing.enabled = adFormEnabled;
+    delete dismissedAds[existing.id];
+    saveAds();
+    renderAds();
+    renderAdminAds();
+    fillAdForm(null);
+    setAdminMsg("বিজ্ঞাপন আপডেট হয়েছে — সাইটে " + AD_POSITIONS[position] + " দেখা যাবে।");
+  } else {
+    ads.push({
+      id: "ad-" + Date.now().toString(36) + "-" + Math.floor(Math.random() * 1e6).toString(36),
+      title: title,
+      imageUrl: imageUrl,
+      linkUrl: linkUrl,
+      position: position,
+      enabled: adFormEnabled,
+      createdAt: Date.now()
+    });
+    saveAds();
+    renderAds();
+    renderAdminAds();
+    fillAdForm(null);
+    setAdminMsg("বিজ্ঞাপন যোগ হয়েছে — সাইটে " + AD_POSITIONS[position] + " দেখা যাবে।");
+  }
 }
 function adminFilteredChannels() {
   var q = adminSearch.trim().toLowerCase();
@@ -2672,10 +3058,15 @@ function testStream(channel, btn) {
 
 /* ---- admin events ---- */
 $("adminBtn").addEventListener("click", openAdmin);
-["adminCloseBtn1", "adminCloseBtn2", "adminCloseBtn3"].forEach(function (id) {
+["adminCloseBtn0", "adminCloseBtn1", "adminCloseBtn2", "adminCloseBtn3"].forEach(function (id) {
   $(id).addEventListener("click", closeAdmin);
 });
-$("forgotBtn").addEventListener("click", function () { showAdminLock("reset"); });
+/* Forgot-password is reachable only after the secret key step, and
+   the reset itself demands the secret key again (below). */
+$("forgotBtn").addEventListener("click", function () {
+  if (!secretKeyVerified) { showAdminLock("key"); return; }
+  showAdminLock("reset");
+});
 $("backToLoginBtn").addEventListener("click", function () { showAdminLock("login"); });
 $("resetConfirmToggle").addEventListener("click", function () {
   resetConfirmed = !resetConfirmed;
@@ -2684,15 +3075,44 @@ $("resetConfirmToggle").addEventListener("click", function () {
 });
 $("resetBtn").addEventListener("click", function () {
   if (!resetConfirmed) return;
-  storeRemove(ADMIN_AUTH_KEY);
-  storeRemove(ADMIN_CHANGES_KEY);
-  storeRemove(ADMIN_LOCK_KEY);
-  adminChanges = { added: [], overrides: {} };
-  adminUnlocked = false;
-  refreshAfterAdminChange("");
-  showAdminLock("set");
-  $("adminLockNote").textContent = "রিসেট হয়ে গেছে। এখন নতুন অ্যাডমিন পাসওয়ার্ড তৈরি করুন। " +
-    "অ্যাডমিন পরিবর্তন শুধু এই ব্রাউজার/ডিভাইসেই সেভ থাকে।";
+  if (!secretKeyVerified) { showAdminLock("key"); return; }
+  var keyLock = lockStateFor(ADMIN_KEY_LOCK_KEY);
+  if (keyLock.lockedUntil > Date.now()) {
+    var mins = Math.max(1, Math.ceil((keyLock.lockedUntil - Date.now()) / 60000));
+    showAdminError("resetError", "অনেকবার ভুল সিক্রেট কী দেওয়া হয়েছে। নিরাপত্তার জন্য প্রায় " +
+      bn(mins) + " মিনিট পর আবার চেষ্টা করুন।");
+    return;
+  }
+  /* Reset demands the owner's secret key again — no key, no reset. */
+  verifySecretKey($("resetKeyInput").value).then(function (ok) {
+    if (!ok) {
+      var st = recordFailedAttempt(ADMIN_KEY_LOCK_KEY);
+      $("resetKeyInput").value = "";
+      if (st.lockedUntil > Date.now()) {
+        showAdminError("resetError", "অনেকবার ভুল সিক্রেট কী দেওয়া হয়েছে। নিরাপত্তার জন্য ৫ মিনিট পর আবার চেষ্টা করুন।");
+      } else {
+        showAdminError("resetError", "ভুল সিক্রেট কী — রিসেট হয়নি। আর " + bn(5 - st.fails) +
+          " বার ভুল হলে ৫ মিনিটের জন্য বন্ধ হয়ে যাবে।");
+      }
+      return;
+    }
+    clearFailedKeys();
+    storeRemove(ADMIN_AUTH_KEY);
+    storeRemove(ADMIN_CHANGES_KEY);
+    storeRemove(ADMIN_LOCK_KEY);
+    storeRemove(ADS_KEY);
+    ads = [];
+    renderAds();
+    adminChanges = { added: [], overrides: {} };
+    adminUnlocked = false;
+    $("resetKeyInput").value = "";
+    refreshAfterAdminChange("");
+    showAdminLock("set");
+    $("adminLockNote").textContent = "রিসেট হয়ে গেছে। এখন নতুন অ্যাডমিন পাসওয়ার্ড তৈরি করুন। " +
+      "অ্যাডমিন পরিবর্তন শুধু এই ব্রাউজার/ডিভাইসেই সেভ থাকে।";
+  }).catch(function () {
+    showAdminError("resetError", "যাচাই করা যাচ্ছে না। HTTPS লিংক দিয়ে সাইটটি খুলে আবার চেষ্টা করুন।");
+  });
 });
 document.addEventListener("click", function (e) {
   var t = e.target.closest ? e.target.closest("[data-toggle-pw]") : null;
@@ -2710,8 +3130,35 @@ $("adminOverlay").addEventListener("click", function (e) {
   if (e.target === this) closeAdmin();
 });
 
+$("adminKeyForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  if (updateKeyLockoutUi()) return;
+  verifySecretKey($("secretKeyInput").value).then(function (ok) {
+    $("secretKeyInput").value = "";
+    if (ok) {
+      secretKeyVerified = true;
+      clearFailedKeys();
+      showAdminError("secretKeyError", "");
+      /* Key passed: set a password if none exists here, else log in. */
+      showAdminLock(adminAuth() ? "login" : "set");
+    } else {
+      secretKeyVerified = false;
+      var st = recordFailedAttempt(ADMIN_KEY_LOCK_KEY);
+      if (st.lockedUntil > Date.now()) {
+        updateKeyLockoutUi();
+      } else {
+        showAdminError("secretKeyError", "ভুল সিক্রেট কী। শুধু ওয়েবসাইটের মালিকই অ্যাডমিন প্যানেলে ঢুকতে পারবেন। আর " +
+          bn(5 - st.fails) + " বার ভুল হলে ৫ মিনিটের জন্য বন্ধ হয়ে যাবে।");
+      }
+    }
+  }).catch(function () {
+    showAdminError("secretKeyError", "যাচাই করা যাচ্ছে না। HTTPS লিংক দিয়ে সাইটটি খুলে আবার চেষ্টা করুন।");
+  });
+});
 $("adminSetForm").addEventListener("submit", function (e) {
   e.preventDefault();
+  if (!secretKeyVerified) { showAdminLock("key"); return; }
+  if (adminAuth()) { showAdminLock("login"); return; }
   var p1 = $("setPw1").value;
   var p2 = $("setPw2").value;
   if (p1.length < 6) { showAdminError("setPwError", "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।"); return; }
@@ -2719,13 +3166,14 @@ $("adminSetForm").addEventListener("submit", function (e) {
   setAdminPassword(p1).then(function () {
     $("setPw1").value = ""; $("setPw2").value = "";
     unlockAdmin();
-    setAdminMsg("পাসওয়ার্ড তৈরি হয়েছে। পরেরবার এই পাসওয়ার্ড দিয়েই লগইন করতে হবে।");
+    setAdminMsg("পাসওয়ার্ড তৈরি হয়েছে। পরেরবার সিক্রেট কী ও এই পাসওয়ার্ড দুটো দিয়েই লগইন করতে হবে।");
   }).catch(function () {
     showAdminError("setPwError", "এই ব্রাউজারে নিরাপদভাবে পাসওয়ার্ড সেভ করা যাচ্ছে না। HTTPS লিংক দিয়ে সাইটটি খুলে আবার চেষ্টা করুন।");
   });
 });
 $("adminLoginForm").addEventListener("submit", function (e) {
   e.preventDefault();
+  if (!secretKeyVerified) { showAdminLock("key"); return; }
   if (updateLockoutUi()) return;
   var pw = $("loginPw").value;
   verifyAdminPassword(pw).then(function (ok) {
@@ -2749,6 +3197,7 @@ $("adminLoginForm").addEventListener("submit", function (e) {
 });
 
 $("adminDash").addEventListener("click", function (e) {
+  if (!secretKeyVerified || !adminUnlocked) { closeAdmin(); return; }
   if (e.target.closest("#adminLogoutBtn") || e.target.closest("#adminCloseDashBtn")) {
     closeAdmin();
     return;
@@ -2759,6 +3208,59 @@ $("adminDash").addEventListener("click", function (e) {
     return;
   }
   if (e.target.closest("#afCancelBtn")) { fillChannelForm(null); return; }
+  if (e.target.closest("#quickAddChannelBtn")) {
+    fillChannelForm(null);
+    $("adminChannelCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(function () { try { $("afName").focus(); } catch (err) { /* ignore */ } }, 350);
+    return;
+  }
+  if (e.target.closest("#quickAddAdBtn")) {
+    fillAdForm(null);
+    $("adminAdsCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(function () { try { $("adTitle").focus(); } catch (err) { /* ignore */ } }, 350);
+    return;
+  }
+  if (e.target.closest("#adEnabledBtn")) {
+    adFormEnabled = !adFormEnabled;
+    $("adEnabledBtn").setAttribute("aria-pressed", String(adFormEnabled));
+    return;
+  }
+  if (e.target.closest("#adCancelBtn")) { fillAdForm(null); return; }
+  var adBtn = e.target.closest ? e.target.closest("[data-ad-action]") : null;
+  if (adBtn) {
+    var adId = adBtn.getAttribute("data-id");
+    var ad = ads.filter(function (a) { return a.id === adId; })[0];
+    if (!ad) return;
+    var adAction = adBtn.getAttribute("data-ad-action");
+    if (adAction !== "delete") deleteAdConfirmId = null;
+    if (adAction === "edit") {
+      fillAdForm(ad);
+      $("adminAdsCard").scrollIntoView({ behavior: "smooth", block: "start" });
+      setAdminMsg("বিজ্ঞাপন সম্পাদনা করছেন — ফর্মে পরিবর্তন করে সেভ করুন।");
+    } else if (adAction === "toggle") {
+      ad.enabled = !ad.enabled;
+      if (ad.enabled) delete dismissedAds[ad.id];
+      saveAds();
+      renderAds();
+      renderAdminAds();
+      setAdminMsg(ad.enabled ? "বিজ্ঞাপন চালু করা হয়েছে।" : "বিজ্ঞাপন বন্ধ করা হয়েছে — সাইটে দেখা যাবে না।");
+    } else if (adAction === "delete") {
+      if (deleteAdConfirmId !== ad.id) {
+        deleteAdConfirmId = ad.id;
+        renderAdminAds();
+        setAdminMsg("বিজ্ঞাপন মুছতে আবার “নিশ্চিত মুছুন?” চাপুন।");
+        return;
+      }
+      deleteAdConfirmId = null;
+      ads = ads.filter(function (a) { return a.id !== ad.id; });
+      if (editingAdId === ad.id) fillAdForm(null);
+      saveAds();
+      renderAds();
+      renderAdminAds();
+      setAdminMsg("বিজ্ঞাপন মুছে ফেলা হয়েছে।");
+    }
+    return;
+  }
   if (e.target.closest("#adminRestoreBtn")) {
     var btn = $("adminRestoreBtn");
     if (!restoreConfirm) {
@@ -2768,8 +3270,13 @@ $("adminDash").addEventListener("click", function (e) {
     }
     restoreConfirm = false;
     adminChanges = { added: [], overrides: {} };
+    ads = [];
+    saveAds();
+    renderAds();
+    renderAdminAds();
+    fillAdForm(null);
     editingKey = null;
-    refreshAfterAdminChange("সব অ্যাডমিন পরিবর্তন মুছে মূল তালিকায় ফিরে গেছে।");
+    refreshAfterAdminChange("সব অ্যাডমিন পরিবর্তন ও বিজ্ঞাপন মুছে মূল তালিকায় ফিরে গেছে।");
     btn.textContent = "সব অ্যাডমিন পরিবর্তন মুছুন";
     return;
   }
@@ -2812,6 +3319,9 @@ $("adminDash").addEventListener("click", function (e) {
   }
 });
 $("adminDash").addEventListener("input", function (e) {
+  if (e.target.id === "adTitle" || e.target.id === "adImage" || e.target.id === "adLink") {
+    updateAdPreview();
+  }
   if (e.target.id === "adminSearchInput") {
     adminSearch = e.target.value;
     deleteConfirmKey = null;
@@ -2824,7 +3334,9 @@ $("adminDash").addEventListener("change", function (e) {
 });
 $("adminDash").addEventListener("submit", function (e) {
   e.preventDefault();
+  if (!secretKeyVerified || !adminUnlocked) { closeAdmin(); return; }
   if (e.target.id === "adminChannelForm") { saveChannelForm(); return; }
+  if (e.target.id === "adminAdForm") { saveAdForm(); return; }
   if (e.target.id === "adminChangePwForm") {
     var current = $("cpCurrent").value;
     var next = $("cpNew").value;
@@ -2836,7 +3348,7 @@ $("adminDash").addEventListener("submit", function (e) {
       return setAdminPassword(next).then(function () {
         $("cpCurrent").value = ""; $("cpNew").value = ""; $("cpNew2").value = "";
         showAdminError("cpError", "");
-        setAdminMsg("পাসওয়ার্ড বদলানো হয়েছে। পরেরবার নতুন পাসওয়ার্ড দিয়ে লগইন করুন।");
+        setAdminMsg("পাসওয়ার্ড বদলানো হয়েছে। পরেরবার সিক্রেট কী ও নতুন পাসওয়ার্ড দিয়ে লগইন করুন।");
       });
     }).catch(function () {
       showAdminError("cpError", "পাসওয়ার্ড বদলানো যাচ্ছে না। HTTPS লিংক দিয়ে সাইটটি খুলে আবার চেষ্টা করুন।");
@@ -3008,6 +3520,7 @@ if ("IntersectionObserver" in window) {
 $("headCounts").textContent = bn(workingCount) + "টি চ্যানেল এখন চলমান · মোট " + bn(channels.length) + "টি";
 $("listBtnCount").textContent = bn(channels.length);
 updateBgUi();
+renderAds();
 
 /* Default-open the fastest featured working channel; a remembered
    channel reopens only if it is still verified working, so the page
