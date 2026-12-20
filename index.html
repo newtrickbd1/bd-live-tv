@@ -795,17 +795,6 @@ main{padding-bottom:5.2rem}
 .more-btn{padding:.5rem 1.05rem;font-size:.88rem}
 footer{padding-top:1.2rem;font-size:.8rem;line-height:1.4}
 
-/* floating channel list button */
-.list-fab{
-  position:fixed;right:.75rem;z-index:60;
-  bottom:calc(.8rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  display:flex;align-items:center;gap:.45rem;border-radius:999px;
-  padding:.68rem 1.05rem;font-size:.94rem;font-weight:800;color:#fff;
-  background:var(--red-grad);border:1px solid rgba(249,231,159,.75);
-  box-shadow:0 14px 32px rgba(0,0,0,.65),0 0 22px rgba(229,9,20,.55),0 0 14px rgba(212,175,55,.3);
-}
-.list-fab svg{color:#f9e79f;flex:none}
-.list-fab:hover{border-color:#f9e79f}
 
 /* full channel list view */
 .list-overlay{
@@ -900,7 +889,94 @@ footer{padding-top:1.2rem;font-size:.8rem;line-height:1.4}
   .list-badge.down{display:none}
   .list-title{font-size:1.18rem}
 }
-@media(prefers-reduced-motion:reduce){.list-fab{transition:none}}
+
+/* ===== extra compact: no channel list below player ===== */
+body{min-height:100dvh}
+.wrap{max-width:46rem;padding-left:.5rem;padding-right:.5rem}
+@media(min-width:640px){.wrap{padding-left:.75rem;padding-right:.75rem}}
+header.site{gap:.45rem;padding-top:.45rem;padding-bottom:.25rem}
+.logo-mark{width:1.75rem;height:1.75rem;border-radius:.5rem}
+.logo-mark::before{border-left-width:.46rem;border-top-width:.3rem;border-bottom-width:.3rem}
+.logo-mark::after{top:.24rem;right:.24rem;width:.36rem;height:.36rem}
+.site-title{font-size:1.18rem;line-height:1.1}
+.site-title .bn{font-size:.8rem}
+.vip-badge{font-size:.55rem;padding:.08rem .36rem .05rem;margin-left:.38rem}
+.site-sub{font-size:.68rem;gap:.28rem}
+.site-sub .live-dot{width:.36rem;height:.36rem}
+.head-actions{gap:.32rem}
+.head-live{margin-left:0}
+.head-live,.head-admin,.head-list{
+  min-height:2.05rem;padding:.34rem .62rem;font-size:.8rem;gap:.32rem;
+}
+.head-list svg,.head-admin svg{width:14px;height:14px}
+.head-count{font-size:.68rem;padding:.02rem .36rem}
+@media(max-width:640px){
+  .site-title{font-size:1.08rem}
+  .head-actions{grid-template-columns:1.4fr 1fr 1fr;gap:.32rem}
+  .head-live,.head-admin,.head-list{padding:.36rem .3rem;font-size:.8rem}
+}
+.sticky{padding-top:.28rem;padding-bottom:.5rem}
+.player-frame{max-width:40rem;border-radius:.7rem}
+.bg-row{max-width:40rem;gap:.36rem;padding-top:.36rem}
+.bg-btn{min-height:2.05rem;padding:.34rem .45rem;font-size:.79rem}
+.bg-btn svg{width:14px;height:14px}
+.bg-hint{max-width:40rem;padding-top:.24rem;font-size:.68rem}
+.now{max-width:40rem;margin-top:.38rem;gap:.48rem;border-radius:.7rem;padding:.4rem .55rem}
+.now-badge{font-size:.68rem;padding:.13rem .42rem .08rem}
+.now-name{font-size:1.05rem;line-height:1.15}
+.now-name .bn{font-size:.78rem;margin-left:.35rem}
+.now-meta{font-size:.72rem}
+.icon-btn{width:2rem;height:2rem;min-height:2rem}
+.icon-btn svg{width:16px;height:16px}
+.live-badge{top:.45rem;left:.45rem;font-size:.68rem;padding:.11rem .42rem .06rem}
+.overlay{gap:.42rem;padding:.6rem .75rem}
+.overlay p{font-size:.8rem}
+.overlay .err-title{font-size:.95rem}
+.overlay .err-reason,.overlay .err-help{font-size:.76rem;line-height:1.35}
+.spinner{width:1.8rem;height:1.8rem}
+.btn-ghost,.btn-accent{min-height:2.05rem;padding:.36rem .85rem;font-size:.82rem}
+.tap-circle{width:2.85rem;height:2.85rem}
+.tap-circle svg{width:22px;height:22px}
+.tap-text{font-size:.92rem}
+.unmute{right:.45rem;bottom:2.7rem;min-height:2.05rem;padding:.34rem .7rem;font-size:.79rem}
+@media(max-width:640px){
+  .player-frame{width:88%}
+  .bg-row,.now{width:88%;margin-inline:auto}
+  .bg-hint{width:88%;margin-inline:auto}
+  .now-name{font-size:.98rem}
+  .now-name .bn{font-size:.75rem}
+}
+
+/* compact channel list overlay */
+.list-overlay{padding-left:.5rem;padding-right:.5rem}
+.list-panel{max-width:42rem}
+.list-head{padding:.5rem 0 .45rem}
+.list-title{font-size:1.14rem}
+.list-count{font-size:.76rem}
+.list-close{min-height:2.05rem;padding:.34rem .68rem;font-size:.8rem}
+.list-search{margin-top:.45rem}
+.list-search svg{left:.75rem;width:.95rem;height:.95rem}
+.list-search input{padding:.48rem .8rem .48rem 2.25rem;font-size:.9rem}
+.list-chips{gap:.32rem;padding:.45rem 0 .1rem}
+.list-chips .chip{min-height:2rem;padding:.32rem .62rem;font-size:.79rem}
+.list-chips .chip .count{font-size:.68rem}
+.list-items{margin-top:.38rem;gap:.36rem}
+.list-item{border-radius:.68rem;padding:.3rem .38rem .3rem .45rem}
+.list-row{gap:.5rem;min-height:2.3rem}
+.list-num{width:1.6rem;font-size:.72rem}
+.list-logo,.list-initials{width:2.25rem;height:2.25rem;border-radius:.48rem}
+.list-initials{font-size:.92rem}
+.list-name{font-size:.92rem;line-height:1.2}
+.list-sub{font-size:.7rem}
+.list-fav{width:2rem;height:2rem;min-height:2rem}
+.list-fav svg{width:16px;height:16px}
+.list-more-row{padding:.7rem 0 .25rem}
+@media(max-width:480px){
+  .list-num{width:1.3rem;font-size:.68rem}
+  .list-logo,.list-initials{width:2.05rem;height:2.05rem}
+  .list-name{font-size:.88rem}
+  .list-title{font-size:1.05rem}
+}
 
 </style>
 </head>
@@ -923,11 +999,6 @@ footer{padding-top:1.2rem;font-size:.8rem;line-height:1.4}
     </button>
   </div>
 </header>
-
-<button type="button" class="list-fab" id="listFab" aria-haspopup="dialog" aria-controls="listOverlay" aria-label="চ্যানেল লিস্ট খুলুন">
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8.5 6h12M8.5 12h12M8.5 18h12"/><circle cx="4" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg>
-  চ্যানেল লিস্ট
-</button>
 
 <div class="list-overlay" id="listOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="listTitle">
   <div class="list-panel">
@@ -1016,28 +1087,6 @@ footer{padding-top:1.2rem;font-size:.8rem;line-height:1.4}
   </div>
 </div>
 
-<main class="wrap">
-  <label class="search">
-    <span class="sr-only">চ্যানেল খুঁজুন</span>
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input type="search" id="searchInput" placeholder="চ্যানেল খুঁজুন — যেমন Somoy, যমুনা, খেলা…" aria-label="চ্যানেল খুঁজুন" autocomplete="off">
-  </label>
-
-  <p class="status-note"><span class="live-word">LIVE</span> লেখা চ্যানেলগুলো যাচাইয়ে চলমান, তালিকার সবার আগে। প্লেয়ারে ▶ বাটন এলে চাপ দিলেই লাইভ চলবে। বাকিগুলোর স্ট্রিম বন্ধ থাকতে পারে — বাংলাদেশ থেকে কিছু চলতেও পারে।</p>
-
-  <div class="chips" role="group" aria-label="ক্যাটাগরি" id="chips"></div>
-
-  <div id="gridArea"></div>
-  <div class="more-row" id="moreRow" hidden>
-    <button type="button" class="more-btn" id="moreBtn">আরও চ্যানেল দেখান</button>
-  </div>
-  <div id="sentinel" aria-hidden="true"></div>
-
-  <footer>
-    <p id="footerDate"></p>
-    <p>কোনো চ্যানেল না চললে প্লেয়ার নিজেই পরের সার্ভার চেষ্টা করে; তবু না চললে “চলমান” তালিকার অন্য চ্যানেল চালান। পছন্দের চ্যানেলের পাশে ★ চাপলে প্রিয় তালিকায় জমা থাকবে।</p>
-  </footer>
-</main>
 
 
 <div class="admin-overlay" id="adminOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="adminLockTitle">
@@ -1122,7 +1171,6 @@ var CATEGORY_BN = {
   Documentary: "ডকুমেন্টারি", Other: "অন্যান্য"
 };
 var FILTERS = ["সব", "চলমান", "প্রিয়", "সংবাদ", "সাধারণ", "বিনোদন", "খেলা", "বাচ্চাদের", "ধর্মীয়", "গান", "সিনেমা", "ডকুমেন্টারি", "অন্যান্য"];
-var PAGE = 60;
 var LAST_KEY = "bd-live-tv:last-channel";
 var FAV_KEY = "bd-live-tv:favorites";
 var GOOD_PREFIX = "bd-live-tv:good-server:";
@@ -1223,16 +1271,6 @@ function updateCounts() {
   if (head) head.textContent = bn(workingCount) + "টি চ্যানেল এখন চলমান · মোট " + bn(channels.length) + "টি";
   var lc = document.getElementById("listBtnCount");
   if (lc) lc.textContent = bn(channels.length);
-  var foot = document.getElementById("footerDate");
-  if (foot) {
-    try {
-      var asOf = new Date(GENERATED_AT).toLocaleString("bn-BD", {
-        day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit"
-      });
-      foot.textContent = "চ্যানেল তালিকা সর্বশেষ যাচাই: " + asOf + " · মোট " + bn(channels.length) +
-        "টি চ্যানেল, " + bn(workingCount) + "টির স্ট্রিম যাচাইয়ে চলমান।";
-    } catch (e) { /* ignore */ }
-  }
 }
 rebuildChannels();
 
@@ -1245,7 +1283,6 @@ function saveFavorites() { storeSet(FAV_KEY, JSON.stringify(Array.from(favorites
 
 var filter = "সব";
 var search = "";
-var visibleCount = PAGE;
 var selected = null;
 var userTapped = false;
 
@@ -1276,7 +1313,7 @@ function warmStream(url) {
     .then(function (r) { return r.text(); }).catch(function () { return undefined; });
 }
 
-/* ---------------- guide (search / chips / grid) ---------------- */
+/* ---------------- channel list helpers ---------------- */
 
 function starSvg(filled) {
   return '<svg width="20" height="20" viewBox="0 0 24 24" fill="' + (filled ? "#ffb703" : "none") +
@@ -1293,18 +1330,6 @@ function filterCount(f) {
   if (f === "প্রিয়") return channels.filter(function (c) { return favorites.has(c.key); }).length;
   return channels.filter(function (c) { return (CATEGORY_BN[c.category] || "অন্যান্য") === f; }).length;
 }
-function renderChips() {
-  $("chips").innerHTML = FILTERS.map(function (f) {
-    var count = filterCount(f);
-    if (f !== "সব" && f !== "প্রিয়" && count === 0) return "";
-    var label = f === "চলমান"
-      ? '<span class="live-dot" aria-hidden="true"></span>চলমান'
-      : f === "প্রিয়" ? "★ প্রিয়" : esc(f);
-    return '<button type="button" class="chip' + (filter === f ? " active" : "") +
-      '" data-filter="' + esc(f) + '" aria-pressed="' + (filter === f) + '">' + label +
-      '<span class="count">' + bn(count) + "</span></button>";
-  }).join("");
-}
 function visibleChannels() {
   var q = search.trim().toLowerCase();
   return channels.filter(function (c) {
@@ -1319,81 +1344,9 @@ function visibleChannels() {
     return true;
   });
 }
-function tileHtml(c) {
-  var active = selected && selected.key === c.key;
-  var fav = favorites.has(c.key);
-  var logo = c.logoUrl
-    ? '<img class="tile-logo" src="' + esc(c.logoUrl) + '" alt="" loading="lazy" decoding="async" fetchpriority="low" width="48" height="48" onerror="this.outerHTML=\'<span class=&quot;tile-initials&quot; aria-hidden=&quot;true&quot;>' + esc(initials(c.name)) + '</span>\'">'
-    : '<span class="tile-initials" aria-hidden="true">' + esc(initials(c.name)) + "</span>";
-  var badge = active
-    ? '<span class="tag live"><span class="live-dot"></span>চলছে</span>'
-    : c.working
-      ? '<span class="tag live"><span class="live-dot"></span>LIVE</span>'
-      : '<span class="tag down">বন্ধ হতে পারে</span>';
-  return '<li class="tile' + (active ? " active" : "") + '">' +
-    '<button type="button" class="tile-main" data-pick="' + esc(c.key) + '" aria-label="' + esc(c.name) + ' লাইভ দেখুন"' +
-    (active ? ' aria-current="true"' : "") + ">" + logo +
-    '<span class="tile-name">' + esc(c.name) + "</span>" +
-    '<span class="tile-sub">' + esc(c.nameBn || (CATEGORY_BN[c.category] || "অন্যান্য")) + "</span>" +
-    '<span class="tile-tags">' + badge +
-    '<span class="tag cat">' + esc(CATEGORY_BN[c.category] || "অন্যান্য") + "</span></span></button>" +
-    '<button type="button" class="tile-fav" data-fav="' + esc(c.key) + '" aria-pressed="' + fav +
-    '" aria-label="' + esc(c.name) + (fav ? " প্রিয় থেকে সরান" : " প্রিয়তে যোগ করুন") + '">' + starSvg(fav) + "</button></li>";
-}
-function isRowsMode() { return filter === "সব" && !search.trim(); }
-function rowHtml(title, rowFilter, list, key) {
-  return '<section class="row-sec"><div class="row-head">' +
-    '<h2 class="row-title">' + esc(title) + "</h2>" +
-    '<span class="row-count">' + bn(list.length) + "টি</span>" +
-    '<button type="button" class="row-all" data-row-filter="' + esc(rowFilter) +
-    '" aria-label="' + esc(title) + ' সব চ্যানেল দেখুন">সব দেখুন &#8250;</button></div>' +
-    '<ul class="row-track" data-row="' + esc(key) + '">' +
-    list.slice(0, 30).map(tileHtml).join("") + "</ul></section>";
-}
-function renderRows(area) {
-  var savedScroll = {};
-  area.querySelectorAll(".row-track").forEach(function (t) {
-    savedScroll[t.getAttribute("data-row")] = t.scrollLeft;
-  });
-  var rows = [];
-  var working = channels.filter(function (c) { return c.working; });
-  if (working.length) rows.push(rowHtml("এখন চলমান", "চলমান", working, "live"));
-  var favs = channels.filter(function (c) { return favorites.has(c.key); });
-  if (favs.length) rows.push(rowHtml("আমার প্রিয়", "প্রিয়", favs, "fav"));
-  FILTERS.slice(3).forEach(function (cat) {
-    var list = channels.filter(function (c) {
-      return (CATEGORY_BN[c.category] || "অন্যান্য") === cat;
-    });
-    if (list.length) rows.push(rowHtml(cat, cat, list, "cat-" + cat));
-  });
-  area.innerHTML = rows.join("");
-  area.querySelectorAll(".row-track").forEach(function (t) {
-    var x = savedScroll[t.getAttribute("data-row")];
-    if (x) t.scrollLeft = x;
-  });
-}
-function renderGrid() {
-  var vis = visibleChannels();
-  var area = $("gridArea");
-  if (vis.length === 0) {
-    var favEmpty = filter === "প্রিয়" && !search;
-    area.innerHTML = '<div class="empty"><p>' +
-      (favEmpty ? "এখনো কোনো প্রিয় চ্যানেল নেই" : "কোনো চ্যানেল পাওয়া যায়নি") + "</p><p>" +
-      (favEmpty ? "চ্যানেলের পাশের ★ চাপলেই এখানে জমা হবে।" : "অন্য নাম লিখে খুঁজে দেখুন।") + "</p></div>";
-  } else if (isRowsMode()) {
-    renderRows(area);
-  } else {
-    area.innerHTML = '<ul class="grid">' + vis.slice(0, visibleCount).map(tileHtml).join("") + "</ul>";
-  }
+function refreshListIfOpen() {
   var lo = $("listOverlay");
   if (lo && !lo.hidden && typeof renderList === "function") renderList();
-  var more = $("moreRow");
-  if (!isRowsMode() && visibleCount < vis.length) {
-    more.hidden = false;
-    $("moreBtn").textContent = "আরও চ্যানেল দেখান (বাকি " + bn(vis.length - visibleCount) + "টি)";
-  } else {
-    more.hidden = true;
-  }
 }
 function renderNow() {
   if (!selected) return;
@@ -1421,7 +1374,7 @@ function renderNow() {
 function toggleFavorite(key) {
   if (favorites.has(key)) favorites.delete(key); else favorites.add(key);
   saveFavorites();
-  renderChips(); renderGrid(); renderNow();
+  refreshListIfOpen(); renderNow();
 }
 
 
@@ -1844,7 +1797,7 @@ function pick(channel, scroll) {
   selected = channel;
   storeSet(LAST_KEY, channel.key);
   renderNow();
-  renderGrid();
+  refreshListIfOpen();
   startChannel(channel);
   if (scroll && !document.hidden) window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -2278,8 +2231,7 @@ function refreshAfterAdminChange(message) {
       $("nowBadge").textContent = "বন্ধ";
     }
   }
-  renderChips();
-  renderGrid();
+  refreshListIfOpen();
   if (adminUnlocked) {
     renderAdminStats();
     renderAdminList();
@@ -2836,35 +2788,8 @@ $("bgToggle").addEventListener("click", function () {
 });
 $("pipBtn").addEventListener("click", function () { enterPictureInPicture(false); });
 $("headLiveBtn").addEventListener("click", function () {
-  filter = "চলমান"; visibleCount = PAGE;
-  renderChips(); renderGrid();
-  $("chips").scrollIntoView({ behavior: "smooth", block: "start" });
-});
-$("searchInput").addEventListener("input", function (e) {
-  search = e.target.value;
-  visibleCount = PAGE;
-  renderGrid();
-});
-$("chips").addEventListener("click", function (e) {
-  var btn = e.target.closest("[data-filter]");
-  if (!btn) return;
-  filter = btn.getAttribute("data-filter");
-  visibleCount = PAGE;
-  renderChips(); renderGrid();
-});
-$("gridArea").addEventListener("click", function (e) {
-  var rowBtn = e.target.closest("[data-row-filter]");
-  if (rowBtn) {
-    filter = rowBtn.getAttribute("data-row-filter");
-    visibleCount = PAGE;
-    renderChips(); renderGrid();
-    $("chips").scrollIntoView({ behavior: "smooth", block: "start" });
-    return;
-  }
-  var favBtn = e.target.closest("[data-fav]");
-  if (favBtn) { toggleFavorite(favBtn.getAttribute("data-fav")); return; }
-  var pickBtn = e.target.closest("[data-pick]");
-  if (pickBtn) pick(byKey[pickBtn.getAttribute("data-pick")], true);
+  filter = "চলমান"; search = "";
+  openList($("headLiveBtn"));
 });
 function warmFromEvent(e) {
   var pickBtn = e.target.closest && e.target.closest("[data-pick]");
@@ -2872,30 +2797,23 @@ function warmFromEvent(e) {
   var c = byKey[pickBtn.getAttribute("data-pick")];
   if (c) c.streamUrls.slice(0, 3).forEach(warmStream);
 }
-$("gridArea").addEventListener("pointerdown", warmFromEvent);
-$("gridArea").addEventListener("mouseover", warmFromEvent);
 
 $("listBtn").addEventListener("click", function () { openList($("listBtn")); });
-$("listFab").addEventListener("click", function () { openList($("listFab")); });
 $("listCloseBtn").addEventListener("click", closeList);
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape" && !$("listOverlay").hidden) closeList();
 });
 $("listSearchInput").addEventListener("input", function (e) {
   search = e.target.value;
-  $("searchInput").value = search;
-  visibleCount = PAGE;
   listVisible = 90;
-  renderGrid();
   renderList();
 });
 $("listChips").addEventListener("click", function (e) {
   var btn = e.target.closest("[data-list-filter]");
   if (!btn) return;
   filter = btn.getAttribute("data-list-filter");
-  visibleCount = PAGE;
   listVisible = 90;
-  renderChips(); renderGrid(); renderList();
+  renderList();
   $("listOverlay").scrollTop = 0;
 });
 $("listArea").addEventListener("click", function (e) {
@@ -2924,33 +2842,9 @@ if ("IntersectionObserver" in window) {
   }, { root: $("listOverlay"), rootMargin: "600px" });
   listIo.observe($("listSentinel"));
 }
-$("moreBtn").addEventListener("click", function () {
-  visibleCount += PAGE;
-  renderGrid();
-});
-if ("IntersectionObserver" in window) {
-  var io = new IntersectionObserver(function (entries) {
-    if (entries.some(function (en) { return en.isIntersecting; }) &&
-        !isRowsMode() && visibleCount < visibleChannels().length) {
-      visibleCount += PAGE;
-      renderGrid();
-    }
-  }, { rootMargin: "600px" });
-  io.observe($("sentinel"));
-}
-
 /* ---------------- init ---------------- */
 $("headCounts").textContent = bn(workingCount) + "টি চ্যানেল এখন চলমান · মোট " + bn(channels.length) + "টি";
 $("listBtnCount").textContent = bn(channels.length);
-try {
-  var asOf = new Date(GENERATED_AT).toLocaleString("bn-BD", {
-    day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit"
-  });
-  $("footerDate").textContent = "চ্যানেল তালিকা সর্বশেষ যাচাই: " + asOf + " · মোট " + bn(channels.length) +
-    "টি চ্যানেল, " + bn(workingCount) + "টির স্ট্রিম যাচাইয়ে চলমান।";
-} catch (e) { /* ignore */ }
-
-renderChips();
 updateBgUi();
 
 /* Default-open the fastest featured working channel; a remembered
@@ -2975,7 +2869,6 @@ channels.slice(0, 8).forEach(function (c) {
   if (first) preconnect(first);
 });
 renderNow();
-renderGrid();
 startChannel(selected);
 
 </script>
