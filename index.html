@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#070b1f">
+<meta name="theme-color" content="#050403">
 <meta name="description" content="BD Live TV — বাংলাদেশি ও জনপ্রিয় আন্তর্জাতিক টিভি চ্যানেল লাইভ দেখুন। সংবাদ, খেলা, সিনেমা, গান, বাচ্চাদের ও ধর্মীয় চ্যানেল এক জায়গায়।">
 <meta property="og:title" content="BD Live TV — বাংলাদেশি লাইভ টিভি">
 <meta property="og:description" content="বাংলাদেশি ও জনপ্রিয় আন্তর্জাতিক টিভি চ্যানেল লাইভ দেখুন — সংবাদ, খেলা, সিনেমা, গান ও আরও অনেক।">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23070b1f'/%3E%3Crect x='4' y='4' width='56' height='56' rx='12' fill='url(%23g)'/%3E%3Cpath d='M26 20l18 12-18 12z' fill='white'/%3E%3Ccircle cx='48' cy='16' r='6' fill='%23fb2c5d'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f6e27a'/%3E%3Cstop offset='1' stop-color='%238a6d1f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23050403'/%3E%3Crect x='4' y='4' width='56' height='56' rx='12' fill='url(%23g)'/%3E%3Cpath d='M26 20l18 12-18 12z' fill='%231a1206'/%3E%3Ccircle cx='48' cy='16' r='6' fill='%23fb2c5d'/%3E%3C/svg%3E">
 <title>BD Live TV — বাংলাদেশি লাইভ টিভি</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Bebas+Neue&family=Cinzel:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js"></script>
 <style>
 :root{
@@ -392,13 +392,303 @@ header.site{flex-wrap:wrap}
 .admin-form-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.4rem}
 .admin-form-actions .admin-primary{width:auto;flex:1 1 12rem}
 @media(prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+
+/* ===== VIP movie / OTT theme: cinematic black, red + gold ===== */
+:root{
+  --bg:#070505; --bg-2:#120a08; --surface:#171110; --surface-2:#241a16; --surface-3:#33241c;
+  --text:#faf3e3; --dim:#d8c7a3; --faint:#a68f68; --border:#7a5c22; --border-soft:#3d2c17;
+  --accent:#d4af37; --accent-deep:#8a6d1f; --live:#e50914; --live-deep:#a80710; --star:#f5c542;
+  --gold-grad:linear-gradient(120deg,#f9e79f,#e9c767 32%,#b8860b 58%,#f6e27a 82%,#c9962e);
+  --red-grad:linear-gradient(135deg,#ff2e3e,#e50914 48%,#8f060f);
+}
+html{scrollbar-color:#8a6d1f #0b0705}
+body{
+  background:
+    radial-gradient(85% 46% at 8% -8%, rgba(229,9,20,.26), transparent 60%),
+    radial-gradient(75% 42% at 102% -4%, rgba(212,175,55,.20), transparent 62%),
+    radial-gradient(70% 34% at 50% 112%, rgba(143,6,15,.16), transparent 66%),
+    linear-gradient(180deg,#160b08,var(--bg) 420px);
+  background-attachment:fixed;
+}
+::selection{background:#e50914;color:#fff}
+:focus-visible{outline-color:#e9c767}
+.wrap{max-width:72rem}
+
+/* header / VIP branding */
+header.site{padding-top:1.05rem}
+.logo-mark{
+  background:var(--gold-grad);border:1px solid rgba(249,231,159,.75);
+  box-shadow:0 10px 26px rgba(212,175,55,.38),0 0 26px rgba(229,9,20,.28),inset 0 1px 0 rgba(255,255,255,.65);
+}
+.logo-mark::before{border-left-color:#1a0d04;filter:none}
+.logo-mark::after{background:#e50914;box-shadow:0 0 12px rgba(229,9,20,.95)}
+.site-title{
+  font-family:"Bebas Neue","Baloo Da 2","Hind Siliguri",sans-serif;
+  font-size:2rem;font-weight:400;letter-spacing:.07em;line-height:1.15;
+  background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 10px rgba(212,175,55,.28));
+}
+.site-title .bn{
+  font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:.98rem;letter-spacing:0;
+  color:var(--dim);-webkit-text-fill-color:var(--dim);
+}
+.vip-badge{
+  display:inline-flex;align-items:center;gap:.28rem;vertical-align:middle;
+  margin-left:.6rem;padding:.16rem .55rem .1rem;border-radius:.38rem;
+  font-family:"Cinzel","Baloo Da 2",serif;font-size:.72rem;font-weight:800;letter-spacing:.22em;
+  background:var(--gold-grad);color:#1a0d04;-webkit-text-fill-color:#1a0d04;
+  border:1px solid rgba(249,231,159,.85);
+  box-shadow:0 4px 16px rgba(212,175,55,.5),0 0 18px rgba(212,175,55,.35);
+}
+.site-sub{color:var(--dim)}
+.head-live,.head-admin{
+  border:1px solid rgba(212,175,55,.48);
+  background:linear-gradient(160deg,rgba(51,36,28,.72),rgba(18,11,8,.82));
+  box-shadow:0 8px 20px rgba(0,0,0,.55),inset 0 1px 0 rgba(249,231,159,.16);
+}
+.head-live:hover,.head-admin:hover{border-color:rgba(233,199,103,.9)}
+.head-admin svg{color:#e9c767}
+@media(max-width:560px){
+  .now-name{font-size:1.42rem}
+  .now-name .bn{font-size:.88rem}
+  .site-title{font-size:1.58rem}
+  .vip-badge{font-size:.64rem;padding:.12rem .45rem .08rem;margin-left:.45rem}
+}
+
+/* cinematic hero player */
+.sticky{background:linear-gradient(180deg,rgba(10,6,5,.96),rgba(10,6,5,.9));backdrop-filter:blur(12px)}
+.player-frame{
+  border-radius:1.05rem;border:1px solid rgba(212,175,55,.55);
+  box-shadow:0 34px 80px rgba(0,0,0,.82),0 0 0 1px rgba(0,0,0,.9),0 0 46px rgba(229,9,20,.30),0 0 90px rgba(212,175,55,.18);
+}
+.player-frame::after{
+  content:"";position:absolute;inset:0;z-index:5;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 22%,transparent 78%,rgba(0,0,0,.34));
+}
+.live-badge,.now-badge{
+  background:var(--red-grad);color:#fff;border:1px solid rgba(249,231,159,.65);
+  font-family:"Bebas Neue","Hind Siliguri",sans-serif;font-size:.92rem;font-weight:400;letter-spacing:.18em;
+  padding:.2rem .6rem .12rem;border-radius:.38rem;
+  box-shadow:0 0 18px rgba(229,9,20,.75),0 4px 16px rgba(0,0,0,.55);
+}
+.live-badge .live-dot,.now-badge .live-dot{background:#f9e79f}
+.now-badge.down{
+  background:rgba(36,26,22,.92);color:var(--dim);border-color:var(--border-soft);
+  font-family:"Hind Siliguri",sans-serif;font-size:.8rem;letter-spacing:0;padding:.25rem .55rem;
+}
+.overlay-loading{background:radial-gradient(80% 80% at 50% 38%,rgba(143,6,15,.5),rgba(5,3,3,.92))}
+.overlay-error{background:radial-gradient(80% 80% at 50% 38%,rgba(120,10,20,.45),rgba(5,3,3,.94))}
+.spinner{border-top-color:#e9c767}
+.progress>div{background:linear-gradient(90deg,#e50914,#e9c767)}
+.btn-accent,.unmute{
+  background:var(--red-grad);color:#fff;border:1px solid rgba(249,231,159,.55);
+  box-shadow:0 10px 26px rgba(229,9,20,.45);
+}
+.btn-accent:hover{box-shadow:0 12px 30px rgba(229,9,20,.6)}
+.tap-overlay{background:radial-gradient(80% 80% at 50% 38%,rgba(143,6,15,.55),rgba(5,3,3,.82))}
+.tap-circle{
+  background:var(--red-grad);outline:2px solid rgba(233,199,103,.8);
+  box-shadow:0 16px 42px rgba(229,9,20,.6),0 0 44px rgba(212,175,55,.35);
+}
+.tap-text{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:1.22rem}
+.bg-btn{
+  border:1px solid rgba(212,175,55,.34);
+  background:linear-gradient(160deg,rgba(51,36,28,.62),rgba(18,11,8,.85));backdrop-filter:blur(10px);
+}
+.bg-btn:hover{border-color:rgba(233,199,103,.75)}
+.bg-btn.on{background:var(--red-grad);border-color:rgba(249,231,159,.6);box-shadow:0 10px 24px rgba(229,9,20,.45)}
+.bg-btn.on .dot{background:#f9e79f}
+.bg-hint{color:var(--dim)}
+
+/* featured title bar */
+.now{
+  background:linear-gradient(120deg,rgba(80,10,16,.55),rgba(23,17,16,.92) 55%,rgba(51,36,28,.7));
+  border:1px solid rgba(212,175,55,.42);backdrop-filter:blur(12px);
+  box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 30px rgba(229,9,20,.16);
+}
+.now-name{
+  font-family:"Bebas Neue","Baloo Da 2","Hind Siliguri",sans-serif;
+  font-size:1.85rem;font-weight:400;letter-spacing:.05em;line-height:1.2;
+  background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.now-name .bn{
+  font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:1rem;letter-spacing:0;
+  color:var(--dim);-webkit-text-fill-color:var(--dim);
+}
+.now-meta{color:var(--dim)}
+.icon-btn{border-color:rgba(212,175,55,.42);background:rgba(36,26,22,.78);color:var(--dim)}
+
+/* search + category chips */
+.search input{
+  background:linear-gradient(160deg,rgba(51,36,28,.55),rgba(18,11,8,.92));
+  border:1px solid rgba(212,175,55,.38);backdrop-filter:blur(10px);
+}
+.search input::placeholder{color:var(--faint)}
+.search input:focus{border-color:#e9c767;box-shadow:0 0 0 3px rgba(212,175,55,.2),0 0 26px rgba(229,9,20,.25)}
+.status-note{color:var(--dim)}
+.status-note .live-word{color:#ff2e3e}
+.chip{
+  border:1px solid rgba(212,175,55,.32);
+  background:linear-gradient(160deg,rgba(51,36,28,.55),rgba(18,11,8,.85));backdrop-filter:blur(8px);
+}
+.chip:hover{border-color:rgba(233,199,103,.8)}
+.chip.active{background:var(--red-grad);border-color:rgba(249,231,159,.65);box-shadow:0 10px 24px rgba(229,9,20,.5)}
+.chip .count{background:rgba(10,6,5,.72);color:#e9c767}
+.chip.active .count{background:rgba(0,0,0,.35);color:#f9e79f}
+
+/* movie rows */
+.row-sec{margin-bottom:1.35rem}
+.row-head{display:flex;align-items:baseline;gap:.6rem;padding:.15rem .1rem .1rem}
+.row-title{
+  margin:0;font-family:"Bebas Neue","Baloo Da 2","Hind Siliguri",sans-serif;
+  font-size:1.55rem;font-weight:400;letter-spacing:.06em;line-height:1.2;color:#faf3e3;
+  text-shadow:0 2px 14px rgba(229,9,20,.35);
+}
+.row-count{font-size:.85rem;font-weight:700;color:#e9c767}
+.row-all{
+  margin-left:auto;flex:none;border:0;background:none;min-height:2.4rem;
+  color:#e9c767;font-weight:700;font-size:.92rem;padding:.35rem .2rem;
+}
+.row-all:hover{color:#f9e79f;text-decoration:underline}
+.row-track{
+  list-style:none;margin:0;padding:.65rem .15rem 1rem;
+  display:flex;gap:.75rem;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;scrollbar-color:#8a6d1f rgba(255,255,255,.06);
+}
+.row-track::-webkit-scrollbar{height:6px}
+.row-track::-webkit-scrollbar-track{background:rgba(255,255,255,.06);border-radius:999px}
+.row-track::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#8a6d1f,#e9c767);border-radius:999px}
+.row-track .tile{flex:0 0 8.7rem;scroll-snap-align:start}
+@media(min-width:640px){.row-track .tile{flex-basis:10.4rem}.row-title{font-size:1.75rem}}
+@media(min-width:1024px){.row-track .tile{flex-basis:11.4rem}}
+
+/* poster cards */
+.grid{gap:.85rem}
+.tile{
+  border-radius:.85rem;
+  background:linear-gradient(170deg,#2a1c15,#120b08 72%);
+  border:1px solid rgba(212,175,55,.3);backdrop-filter:blur(6px);
+  box-shadow:0 14px 30px rgba(0,0,0,.62);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.tile:hover{
+  border-color:rgba(233,199,103,.9);transform:translateY(-4px) scale(1.035);z-index:2;
+  box-shadow:0 22px 44px rgba(0,0,0,.72),0 0 28px rgba(229,9,20,.32),0 0 20px rgba(212,175,55,.25);
+}
+.tile:active{transform:scale(.98)}
+.tile.active{
+  background:linear-gradient(165deg,#5c0a11,#1c0d08 72%);
+  border-color:rgba(249,231,159,.9);
+  box-shadow:0 18px 40px rgba(0,0,0,.7),0 0 34px rgba(229,9,20,.55),0 0 22px rgba(212,175,55,.4);
+}
+.tile-main{padding:.65rem}
+.tile-logo{
+  width:100%;height:6.1rem;border-radius:.6rem;padding:.75rem;object-fit:contain;
+  background:radial-gradient(120% 120% at 50% 0%,#fffdf4,#eadfc2 78%);
+  box-shadow:inset 0 0 0 1px rgba(138,109,31,.35),0 8px 18px rgba(0,0,0,.5);
+}
+.tile-initials{
+  width:100%;height:6.1rem;border-radius:.6rem;
+  font-family:"Bebas Neue","Baloo Da 2",sans-serif;font-size:2.5rem;letter-spacing:.08em;
+  background:radial-gradient(120% 120% at 50% 0%,#4a1116,#160b08 78%);color:#e9c767;
+  border:1px solid rgba(212,175,55,.45);box-shadow:0 8px 18px rgba(0,0,0,.5);
+}
+.tile.active .tile-initials{background:radial-gradient(120% 120% at 50% 0%,#7a0d16,#1c0d08 78%);color:#f9e79f}
+.tile-name{
+  padding-top:.6rem;font-family:"Bebas Neue","Baloo Da 2","Hind Siliguri",sans-serif;
+  font-size:1.32rem;font-weight:400;letter-spacing:.045em;line-height:1.25;color:#faf3e3;
+}
+.tile-sub{color:var(--dim);font-size:.86rem}
+.tile.active .tile-sub{color:#f3dfae}
+.tag{background:rgba(10,6,5,.72);color:#e9c767;border:1px solid rgba(212,175,55,.28)}
+.tag.live{
+  background:var(--red-grad);color:#fff;border-color:rgba(249,231,159,.6);
+  font-family:"Bebas Neue","Hind Siliguri",sans-serif;font-size:.86rem;font-weight:400;letter-spacing:.14em;
+  padding:.14rem .5rem .06rem;box-shadow:0 0 14px rgba(229,9,20,.7);
+}
+.tag.live .live-dot{background:#f9e79f}
+.tag.down{color:var(--faint)}
+.tile.active .tag.cat{background:rgba(0,0,0,.4);color:#f9e79f}
+.tile-fav{
+  top:.55rem;right:.55rem;width:2.35rem;height:2.35rem;color:#f3dfae;
+  background:rgba(10,6,5,.55);border:1px solid rgba(212,175,55,.35);backdrop-filter:blur(6px);
+}
+.tile.active .tile-fav{color:#fff}
+.tile-fav[aria-pressed="true"]{color:var(--star)}
+.empty{
+  background:linear-gradient(160deg,rgba(51,36,28,.55),rgba(18,11,8,.92));
+  border:1px solid rgba(212,175,55,.38);
+}
+.more-btn{
+  border:1px solid rgba(212,175,55,.42);
+  background:linear-gradient(160deg,rgba(51,36,28,.62),rgba(18,11,8,.88));color:var(--text);
+}
+.more-btn:hover{border-color:rgba(233,199,103,.85)}
+footer{border-top:1px solid rgba(212,175,55,.22);color:var(--dim)}
+
+/* admin: black / red / gold */
+.admin-overlay{
+  background:radial-gradient(85% 50% at 10% -8%,rgba(229,9,20,.24),transparent 60%),
+    radial-gradient(75% 45% at 104% 0%,rgba(212,175,55,.2),transparent 62%),
+    rgba(6,4,4,.97);
+}
+.admin-lock-card,.admin-head,.admin-card{
+  background:linear-gradient(165deg,rgba(66,20,20,.62),rgba(18,11,8,.96) 76%);
+  border:1px solid rgba(212,175,55,.5);
+  box-shadow:0 30px 70px rgba(0,0,0,.72),0 0 40px rgba(229,9,20,.22),0 0 26px rgba(212,175,55,.16);
+}
+.admin-lock-icon{background:var(--gold-grad);color:#1a0d04;box-shadow:0 12px 28px rgba(212,175,55,.45)}
+.admin-title,.admin-head h2,.admin-card h3{
+  font-family:"Bebas Neue","Baloo Da 2","Hind Siliguri",sans-serif;font-weight:400;letter-spacing:.05em;
+}
+.admin-title{font-size:1.9rem}
+.admin-head h2{font-size:1.8rem}
+.admin-card h3{font-size:1.45rem}
+.admin-sub,.admin-head p{color:var(--dim)}
+.admin-field>span{color:var(--dim)}
+.admin-field input,.admin-field select,.admin-field textarea{
+  background:rgba(8,5,4,.8);border:1px solid rgba(212,175,55,.42);
+}
+.admin-field input:focus,.admin-field select:focus,.admin-field textarea:focus{
+  border-color:#e9c767;box-shadow:0 0 0 3px rgba(212,175,55,.2);
+}
+.admin-field select option{background:#171110;color:var(--text)}
+.pw-toggle{background:rgba(51,36,28,.9);color:#e9c767}
+.admin-primary{
+  background:var(--gold-grad);color:#1a0d04;font-weight:800;
+  box-shadow:0 12px 28px rgba(212,175,55,.42);
+}
+.admin-ghost{border-color:rgba(212,175,55,.48);background:rgba(36,26,22,.62)}
+.admin-ghost:hover{border-color:rgba(233,199,103,.9)}
+.admin-ghost.danger{border-color:rgba(255,46,62,.6);color:#fda4af}
+.admin-textbtn{color:#e9c767}
+.admin-note{color:var(--faint)}
+.admin-stat{background:linear-gradient(165deg,rgba(51,36,28,.66),rgba(18,11,8,.94));border-color:rgba(212,175,55,.38)}
+.admin-stat b{color:#e9c767;font-family:"Bebas Neue","Hind Siliguri",sans-serif;font-weight:400;font-size:1.6rem;letter-spacing:.04em}
+.admin-stat span{color:var(--dim)}
+.admin-msg{color:#d9e7a3}
+.admin-row{background:rgba(8,5,4,.62);border-color:rgba(212,175,55,.3)}
+.admin-row-meta{color:var(--dim)}
+.admin-badge{background:rgba(51,36,28,.92);color:#e9c767}
+.admin-badge.live{background:var(--red-grad);color:#fff;box-shadow:0 0 12px rgba(229,9,20,.7)}
+.admin-badge.feat{background:rgba(90,64,10,.8);color:#f9e79f}
+.toggle-btn{border-color:rgba(212,175,55,.48);background:rgba(36,26,22,.62);color:var(--dim)}
+.toggle-btn[aria-pressed="true"]{background:var(--gold-grad);color:#1a0d04;border-color:rgba(249,231,159,.8)}
+.toggle-btn[aria-pressed="true"] .dot{background:#8f060f;box-shadow:0 0 10px rgba(229,9,20,.8)}
+@media(prefers-reduced-motion:reduce){
+  .tile{transition:none}
+  .tile:hover,.tile:active{transform:none}
+  .row-track{scroll-behavior:auto}
+}
+
 </style>
 </head>
 <body>
 <header class="site wrap">
   <span class="logo-mark" aria-hidden="true"></span>
   <div style="min-width:0">
-    <p class="site-title">BD Live TV<span class="bn">বাংলাদেশি লাইভ টিভি</span></p>
+    <p class="site-title">BD Live TV<span class="vip-badge" aria-label="VIP"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18h18l-1.6-9.2-4.9 4L12 5.5 9.5 12.8l-4.9-4L3 18zm0 2h18v1.6H3V20z"/></svg>VIP</span><span class="bn">বাংলাদেশি লাইভ টিভি</span></p>
     <p class="site-sub"><span class="live-dot" aria-hidden="true"></span><span id="headCounts">চ্যানেল লোড হচ্ছে…</span></p>
   </div>
   <div class="head-actions">
@@ -794,6 +1084,38 @@ function tileHtml(c) {
     '<button type="button" class="tile-fav" data-fav="' + esc(c.key) + '" aria-pressed="' + fav +
     '" aria-label="' + esc(c.name) + (fav ? " প্রিয় থেকে সরান" : " প্রিয়তে যোগ করুন") + '">' + starSvg(fav) + "</button></li>";
 }
+function isRowsMode() { return filter === "সব" && !search.trim(); }
+function rowHtml(title, rowFilter, list, key) {
+  return '<section class="row-sec"><div class="row-head">' +
+    '<h2 class="row-title">' + esc(title) + "</h2>" +
+    '<span class="row-count">' + bn(list.length) + "টি</span>" +
+    '<button type="button" class="row-all" data-row-filter="' + esc(rowFilter) +
+    '" aria-label="' + esc(title) + ' সব চ্যানেল দেখুন">সব দেখুন &#8250;</button></div>' +
+    '<ul class="row-track" data-row="' + esc(key) + '">' +
+    list.slice(0, 30).map(tileHtml).join("") + "</ul></section>";
+}
+function renderRows(area) {
+  var savedScroll = {};
+  area.querySelectorAll(".row-track").forEach(function (t) {
+    savedScroll[t.getAttribute("data-row")] = t.scrollLeft;
+  });
+  var rows = [];
+  var working = channels.filter(function (c) { return c.working; });
+  if (working.length) rows.push(rowHtml("এখন চলমান", "চলমান", working, "live"));
+  var favs = channels.filter(function (c) { return favorites.has(c.key); });
+  if (favs.length) rows.push(rowHtml("আমার প্রিয়", "প্রিয়", favs, "fav"));
+  FILTERS.slice(3).forEach(function (cat) {
+    var list = channels.filter(function (c) {
+      return (CATEGORY_BN[c.category] || "অন্যান্য") === cat;
+    });
+    if (list.length) rows.push(rowHtml(cat, cat, list, "cat-" + cat));
+  });
+  area.innerHTML = rows.join("");
+  area.querySelectorAll(".row-track").forEach(function (t) {
+    var x = savedScroll[t.getAttribute("data-row")];
+    if (x) t.scrollLeft = x;
+  });
+}
 function renderGrid() {
   var vis = visibleChannels();
   var area = $("gridArea");
@@ -802,11 +1124,13 @@ function renderGrid() {
     area.innerHTML = '<div class="empty"><p>' +
       (favEmpty ? "এখনো কোনো প্রিয় চ্যানেল নেই" : "কোনো চ্যানেল পাওয়া যায়নি") + "</p><p>" +
       (favEmpty ? "চ্যানেলের পাশের ★ চাপলেই এখানে জমা হবে।" : "অন্য নাম লিখে খুঁজে দেখুন।") + "</p></div>";
+  } else if (isRowsMode()) {
+    renderRows(area);
   } else {
     area.innerHTML = '<ul class="grid">' + vis.slice(0, visibleCount).map(tileHtml).join("") + "</ul>";
   }
   var more = $("moreRow");
-  if (visibleCount < vis.length) {
+  if (!isRowsMode() && visibleCount < vis.length) {
     more.hidden = false;
     $("moreBtn").textContent = "আরও চ্যানেল দেখান (বাকি " + bn(vis.length - visibleCount) + "টি)";
   } else {
@@ -2191,6 +2515,14 @@ $("chips").addEventListener("click", function (e) {
   renderChips(); renderGrid();
 });
 $("gridArea").addEventListener("click", function (e) {
+  var rowBtn = e.target.closest("[data-row-filter]");
+  if (rowBtn) {
+    filter = rowBtn.getAttribute("data-row-filter");
+    visibleCount = PAGE;
+    renderChips(); renderGrid();
+    $("chips").scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
   var favBtn = e.target.closest("[data-fav]");
   if (favBtn) { toggleFavorite(favBtn.getAttribute("data-fav")); return; }
   var pickBtn = e.target.closest("[data-pick]");
@@ -2211,7 +2543,7 @@ $("moreBtn").addEventListener("click", function () {
 if ("IntersectionObserver" in window) {
   var io = new IntersectionObserver(function (entries) {
     if (entries.some(function (en) { return en.isIntersecting; }) &&
-        visibleCount < visibleChannels().length) {
+        !isRowsMode() && visibleCount < visibleChannels().length) {
       visibleCount += PAGE;
       renderGrid();
     }
