@@ -682,6 +682,226 @@ footer{border-top:1px solid rgba(212,175,55,.22);color:var(--dim)}
   .row-track{scroll-behavior:auto}
 }
 
+/* ===== compact size + channel list button/view ===== */
+button{min-height:2.3rem}
+.wrap{padding-left:.6rem;padding-right:.6rem}
+@media(min-width:640px){.wrap{padding-left:.85rem;padding-right:.85rem}}
+header.site{gap:.55rem;padding-top:.55rem;padding-bottom:.3rem}
+.logo-mark{width:2.05rem;height:2.05rem;border-radius:.58rem}
+.logo-mark::before{border-left-width:.55rem;border-top-width:.36rem;border-bottom-width:.36rem}
+.logo-mark::after{top:.3rem;right:.3rem;width:.42rem;height:.42rem}
+.site-title{font-size:1.42rem;line-height:1.12}
+.site-title .bn{font-size:.86rem;margin-left:.45rem}
+.vip-badge{font-size:.6rem;padding:.1rem .42rem .06rem;margin-left:.45rem}
+.site-sub{font-size:.74rem;gap:.32rem}
+.head-actions{gap:.38rem;flex-wrap:wrap}
+.head-live,.head-admin,.head-list{
+  display:flex;align-items:center;gap:.38rem;border-radius:999px;
+  padding:.42rem .72rem;font-weight:700;font-size:.85rem;line-height:1.2;
+  border:1px solid rgba(212,175,55,.48);color:var(--text);
+  background:linear-gradient(160deg,rgba(51,36,28,.72),rgba(18,11,8,.85));
+  box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 1px 0 rgba(249,231,159,.16);
+}
+.head-list{
+  background:var(--red-grad);border-color:rgba(249,231,159,.7);color:#fff;
+  box-shadow:0 8px 20px rgba(229,9,20,.5),0 0 16px rgba(212,175,55,.25);
+}
+.head-list:hover{border-color:#f9e79f}
+.head-list svg{color:#f9e79f;flex:none}
+.head-count{
+  border-radius:999px;padding:.04rem .42rem;font-size:.74rem;font-weight:800;
+  background:rgba(0,0,0,.38);color:#f9e79f;
+}
+@media(max-width:640px){
+  .site-title{font-size:1.22rem}
+  .site-title .bn{display:none}
+  .head-actions{width:100%;display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:.38rem}
+  .head-live,.head-admin,.head-list{justify-content:center;padding:.44rem .4rem;font-size:.84rem;white-space:nowrap}
+}
+
+/* smaller hero player + controls */
+.sticky{padding-top:.35rem;padding-bottom:.3rem}
+.player-frame{max-width:54rem;margin-inline:auto;border-radius:.8rem}
+.bg-row{max-width:54rem;margin-inline:auto;gap:.42rem;padding-top:.42rem}
+.bg-btn{padding:.44rem .55rem;font-size:.84rem}
+.bg-btn svg{width:16px;height:16px}
+.bg-hint{max-width:54rem;margin-inline:auto;padding-top:.3rem;font-size:.72rem;line-height:1.3}
+.now{max-width:54rem;margin:.45rem auto 0;gap:.55rem;border-radius:.8rem;padding:.48rem .65rem}
+.now-badge{font-size:.74rem;padding:.16rem .48rem .1rem}
+.now-name{font-size:1.28rem;line-height:1.18}
+.now-name .bn{font-size:.84rem;margin-left:.4rem}
+.now-meta{font-size:.78rem}
+.icon-btn{width:2.3rem;height:2.3rem}
+.icon-btn svg{width:18px;height:18px}
+.live-badge{top:.55rem;left:.55rem;font-size:.76rem;padding:.14rem .48rem .08rem}
+.overlay{gap:.5rem;padding:.7rem .85rem}
+.overlay p{font-size:.86rem}
+.overlay .err-title{font-size:1.02rem}
+.overlay .err-reason,.overlay .err-help{font-size:.82rem;line-height:1.4}
+.spinner{width:2.1rem;height:2.1rem}
+.btn-ghost,.btn-accent{padding:.44rem .95rem;font-size:.87rem}
+.tap-circle{width:3.4rem;height:3.4rem}
+.tap-circle svg{width:26px;height:26px}
+.tap-text{font-size:1rem}
+.unmute{right:.55rem;bottom:3.1rem;padding:.42rem .8rem;font-size:.84rem}
+@media(max-width:640px){
+  .player-frame{width:96%}
+  .bg-hint{display:none}
+  .bg-hint.notice{display:block}
+  .now-name{font-size:1.12rem}
+  .now-name .bn{font-size:.8rem}
+}
+
+/* smaller search / chips / notes */
+main{padding-bottom:5.2rem}
+.search{margin-top:.6rem}
+.search svg{left:.85rem;width:1.05rem;height:1.05rem}
+.search input{padding:.58rem .9rem .58rem 2.45rem;font-size:.95rem}
+.status-note{padding-top:.5rem;font-size:.8rem;line-height:1.4}
+.chips{gap:.38rem;padding:.6rem 0}
+.chip{padding:.4rem .72rem;font-size:.85rem}
+.chip .count{font-size:.72rem;padding:.03rem .4rem}
+
+/* smaller poster cards, more per row */
+.row-sec{margin-bottom:.9rem}
+.row-head{gap:.45rem;padding:.1rem .05rem 0}
+.row-title{font-size:1.18rem}
+.row-count{font-size:.78rem}
+.row-all{min-height:2rem;font-size:.84rem;padding:.25rem .15rem}
+.row-track{gap:.5rem;padding:.45rem .1rem .65rem}
+.row-track .tile{flex-basis:6.5rem}
+@media(min-width:640px){.row-track .tile{flex-basis:7.7rem}.row-title{font-size:1.32rem}}
+@media(min-width:1024px){.row-track .tile{flex-basis:8.5rem}}
+.grid{grid-template-columns:repeat(3,1fr);gap:.5rem}
+@media(min-width:640px){.grid{grid-template-columns:repeat(4,1fr);gap:.65rem}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:1280px){.grid{grid-template-columns:repeat(6,1fr)}}
+.tile{border-radius:.7rem}
+.tile:hover{transform:translateY(-2px) scale(1.02)}
+.tile-main{padding:.45rem}
+.tile-logo,.tile-initials{height:3.45rem;border-radius:.5rem}
+.tile-logo{padding:.38rem}
+.tile-initials{font-size:1.45rem}
+.tile-name{padding-top:.42rem;font-size:1.02rem;line-height:1.22}
+.tile-sub{font-size:.74rem;line-height:1.3}
+.tile-tags{margin-top:.36rem;gap:.3rem}
+.tag{font-size:.66rem;padding:.08rem .38rem;border-radius:.34rem}
+.tag.live{font-size:.72rem;padding:.1rem .42rem .04rem}
+.tile-fav{top:.35rem;right:.35rem;width:1.95rem;height:1.95rem;min-height:1.95rem}
+.tile-fav svg{width:16px;height:16px}
+@media(max-width:640px){.tile .tag.cat{display:none}}
+.empty{border-radius:.8rem;padding:1.5rem 1rem}
+.more-row{padding-top:.9rem}
+.more-btn{padding:.5rem 1.05rem;font-size:.88rem}
+footer{padding-top:1.2rem;font-size:.8rem;line-height:1.4}
+
+/* floating channel list button */
+.list-fab{
+  position:fixed;right:.75rem;z-index:60;
+  bottom:calc(.8rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:flex;align-items:center;gap:.45rem;border-radius:999px;
+  padding:.68rem 1.05rem;font-size:.94rem;font-weight:800;color:#fff;
+  background:var(--red-grad);border:1px solid rgba(249,231,159,.75);
+  box-shadow:0 14px 32px rgba(0,0,0,.65),0 0 22px rgba(229,9,20,.55),0 0 14px rgba(212,175,55,.3);
+}
+.list-fab svg{color:#f9e79f;flex:none}
+.list-fab:hover{border-color:#f9e79f}
+
+/* full channel list view */
+.list-overlay{
+  position:fixed;inset:0;z-index:90;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:
+    radial-gradient(85% 42% at 8% -6%,rgba(229,9,20,.28),transparent 60%),
+    radial-gradient(75% 38% at 102% 0%,rgba(212,175,55,.2),transparent 62%),
+    rgba(6,4,4,.98);
+  padding:0 .65rem calc(1.2rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+.list-panel{max-width:46rem;margin:0 auto}
+.list-head{
+  position:sticky;top:0;z-index:5;padding:.65rem 0 .55rem;
+  background:linear-gradient(180deg,rgba(10,6,5,.98),rgba(10,6,5,.92));
+  backdrop-filter:blur(12px);
+}
+.list-title-row{display:flex;align-items:center;gap:.6rem}
+.list-title{
+  margin:0;font-family:"Baloo Da 2","Hind Siliguri",sans-serif;
+  font-size:1.32rem;font-weight:800;line-height:1.2;color:#faf3e3;
+}
+.list-title .gold{
+  background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.list-count{font-size:.82rem;font-weight:700;color:#e9c767;white-space:nowrap}
+.list-close{
+  margin-left:auto;flex:none;display:flex;align-items:center;gap:.35rem;
+  border-radius:999px;padding:.42rem .8rem;font-size:.86rem;font-weight:700;color:var(--text);
+  border:1px solid rgba(212,175,55,.5);
+  background:linear-gradient(160deg,rgba(51,36,28,.8),rgba(18,11,8,.9));
+}
+.list-search{margin-top:.55rem}
+.list-search input{
+  background:linear-gradient(160deg,rgba(51,36,28,.55),rgba(18,11,8,.92));
+  border:1px solid rgba(212,175,55,.42);
+}
+.list-search input:focus{border-color:#e9c767;box-shadow:0 0 0 3px rgba(212,175,55,.2)}
+.list-chips{display:flex;flex-wrap:wrap;gap:.38rem;padding:.55rem 0 .15rem}
+.list-items{list-style:none;margin:.45rem 0 0;padding:0;display:grid;gap:.45rem}
+.list-item{
+  display:flex;align-items:center;gap:.25rem;border-radius:.78rem;padding:.4rem .45rem .4rem .55rem;
+  background:linear-gradient(165deg,rgba(51,36,28,.5),rgba(18,11,8,.92) 75%);
+  border:1px solid rgba(212,175,55,.28);
+}
+.list-item.active{
+  background:linear-gradient(150deg,rgba(122,13,22,.75),rgba(28,13,8,.95) 75%);
+  border-color:rgba(249,231,159,.85);
+  box-shadow:0 0 18px rgba(229,9,20,.35);
+}
+.list-row{
+  flex:1;min-width:0;display:flex;align-items:center;gap:.6rem;
+  border:0;background:none;color:inherit;text-align:left;padding:.1rem;min-height:2.6rem;
+}
+.list-num{flex:none;width:1.9rem;text-align:center;font-size:.78rem;font-weight:700;color:var(--faint)}
+.list-logo,.list-initials{
+  flex:none;width:2.65rem;height:2.65rem;border-radius:.55rem;
+}
+.list-logo{
+  object-fit:contain;padding:.22rem;
+  background:radial-gradient(120% 120% at 50% 0%,#fffdf4,#eadfc2 78%);
+  box-shadow:inset 0 0 0 1px rgba(138,109,31,.35);
+}
+.list-initials{
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Bebas Neue","Baloo Da 2",sans-serif;font-size:1.05rem;letter-spacing:.06em;
+  background:radial-gradient(120% 120% at 50% 0%,#4a1116,#160b08 78%);color:#e9c767;
+  border:1px solid rgba(212,175,55,.45);
+}
+.list-main{flex:1;min-width:0}
+.list-name{
+  display:block;font-family:"Baloo Da 2","Hind Siliguri",sans-serif;
+  font-size:1rem;font-weight:700;line-height:1.25;color:#faf3e3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.list-sub{
+  display:block;font-size:.76rem;color:var(--dim);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.list-badge{flex:none}
+.list-fav{
+  flex:none;display:flex;align-items:center;justify-content:center;
+  width:2.3rem;height:2.3rem;min-height:2.3rem;border:0;border-radius:50%;
+  background:none;color:var(--faint);
+}
+.list-fav svg{width:18px;height:18px}
+.list-fav[aria-pressed="true"]{color:var(--star)}
+.list-more-row{display:flex;justify-content:center;padding:.9rem 0 .3rem}
+@media(max-width:480px){
+  .list-num{width:1.45rem;font-size:.72rem}
+  .list-logo,.list-initials{width:2.35rem;height:2.35rem}
+  .list-name{font-size:.95rem}
+  .list-badge.down{display:none}
+  .list-title{font-size:1.18rem}
+}
+@media(prefers-reduced-motion:reduce){.list-fab{transition:none}}
+
 </style>
 </head>
 <body>
@@ -692,6 +912,10 @@ footer{border-top:1px solid rgba(212,175,55,.22);color:var(--dim)}
     <p class="site-sub"><span class="live-dot" aria-hidden="true"></span><span id="headCounts">চ্যানেল লোড হচ্ছে…</span></p>
   </div>
   <div class="head-actions">
+    <button type="button" class="head-list" id="listBtn" aria-haspopup="dialog" aria-controls="listOverlay">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8.5 6h12M8.5 12h12M8.5 18h12"/><circle cx="4" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg>
+      চ্যানেল লিস্ট<span class="head-count" id="listBtnCount"></span>
+    </button>
     <button type="button" class="head-live" id="headLiveBtn"><span class="live-dot" aria-hidden="true"></span>চলমান</button>
     <button type="button" class="head-admin" id="adminBtn" aria-haspopup="dialog">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
@@ -699,6 +923,35 @@ footer{border-top:1px solid rgba(212,175,55,.22);color:var(--dim)}
     </button>
   </div>
 </header>
+
+<button type="button" class="list-fab" id="listFab" aria-haspopup="dialog" aria-controls="listOverlay" aria-label="চ্যানেল লিস্ট খুলুন">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8.5 6h12M8.5 12h12M8.5 18h12"/><circle cx="4" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg>
+  চ্যানেল লিস্ট
+</button>
+
+<div class="list-overlay" id="listOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="listTitle">
+  <div class="list-panel">
+    <div class="list-head">
+      <div class="list-title-row">
+        <h2 class="list-title" id="listTitle"><span class="gold">চ্যানেল লিস্ট</span></h2>
+        <span class="list-count" id="listCount"></span>
+        <button type="button" class="list-close" id="listCloseBtn" aria-label="চ্যানেল লিস্ট বন্ধ করুন">✕ বন্ধ</button>
+      </div>
+      <label class="search list-search">
+        <span class="sr-only">চ্যানেল লিস্টে খুঁজুন</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="listSearchInput" placeholder="চ্যানেল খুঁজুন — যেমন Somoy, যমুনা, খেলা…" aria-label="চ্যানেল লিস্টে খুঁজুন" autocomplete="off">
+      </label>
+      <div class="list-chips" role="group" aria-label="ক্যাটাগরি" id="listChips"></div>
+    </div>
+    <div id="listArea"></div>
+    <div class="list-more-row" id="listMoreRow" hidden>
+      <button type="button" class="more-btn" id="listMoreBtn">আরও চ্যানেল দেখান</button>
+    </div>
+    <div id="listSentinel" aria-hidden="true"></div>
+  </div>
+</div>
+
 
 <div class="sticky">
   <div class="wrap">
@@ -785,6 +1038,7 @@ footer{border-top:1px solid rgba(212,175,55,.22);color:var(--dim)}
     <p>কোনো চ্যানেল না চললে প্লেয়ার নিজেই পরের সার্ভার চেষ্টা করে; তবু না চললে “চলমান” তালিকার অন্য চ্যানেল চালান। পছন্দের চ্যানেলের পাশে ★ চাপলে প্রিয় তালিকায় জমা থাকবে।</p>
   </footer>
 </main>
+
 
 <div class="admin-overlay" id="adminOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="adminLockTitle">
   <div class="admin-panel">
@@ -967,6 +1221,8 @@ function rebuildChannels() {
 function updateCounts() {
   var head = document.getElementById("headCounts");
   if (head) head.textContent = bn(workingCount) + "টি চ্যানেল এখন চলমান · মোট " + bn(channels.length) + "টি";
+  var lc = document.getElementById("listBtnCount");
+  if (lc) lc.textContent = bn(channels.length);
   var foot = document.getElementById("footerDate");
   if (foot) {
     try {
@@ -1073,7 +1329,7 @@ function tileHtml(c) {
     ? '<span class="tag live"><span class="live-dot"></span>চলছে</span>'
     : c.working
       ? '<span class="tag live"><span class="live-dot"></span>LIVE</span>'
-      : '<span class="tag down">স্ট্রিম বন্ধ থাকতে পারে</span>';
+      : '<span class="tag down">বন্ধ হতে পারে</span>';
   return '<li class="tile' + (active ? " active" : "") + '">' +
     '<button type="button" class="tile-main" data-pick="' + esc(c.key) + '" aria-label="' + esc(c.name) + ' লাইভ দেখুন"' +
     (active ? ' aria-current="true"' : "") + ">" + logo +
@@ -1129,6 +1385,8 @@ function renderGrid() {
   } else {
     area.innerHTML = '<ul class="grid">' + vis.slice(0, visibleCount).map(tileHtml).join("") + "</ul>";
   }
+  var lo = $("listOverlay");
+  if (lo && !lo.hidden && typeof renderList === "function") renderList();
   var more = $("moreRow");
   if (!isRowsMode() && visibleCount < vis.length) {
     more.hidden = false;
@@ -1240,6 +1498,7 @@ function updateBgUi() {
     hint = "ব্যাকগ্রাউন্ড প্লে চালু: অন্য অ্যাপে গেলে শব্দ চলার চেষ্টা করবে; এই ফোনে ছোট উইন্ডো সাপোর্ট নেই, স্ক্রিন বন্ধে থামতে পারে।";
   }
   $("bgHint").textContent = bgNotice || hint;
+  $("bgHint").className = "bg-hint" + (bgNotice ? " notice" : "");
   try { video.autoPictureInPicture = backgroundEnabled; } catch (e) { /* ignore */ }
   try { video.disablePictureInPicture = false; } catch (e) { /* ignore */ }
 }
@@ -2477,6 +2736,85 @@ $("adminDash").addEventListener("submit", function (e) {
 $("tapOverlay").addEventListener("click", tapToPlay);
 $("unmuteBtn").addEventListener("click", tapToPlay);
 $("retryBtn").addEventListener("click", retry);
+
+/* ---------------- channel list view ---------------- */
+var listVisible = 90;
+var listReturnFocus = null;
+function renderListChips() {
+  var box = $("listChips");
+  if (!box) return;
+  box.innerHTML = FILTERS.map(function (f) {
+    var count = filterCount(f);
+    if (f !== "সব" && f !== "প্রিয়" && count === 0) return "";
+    var label = f === "চলমান"
+      ? '<span class="live-dot" aria-hidden="true"></span>চলমান'
+      : f === "প্রিয়" ? "★ প্রিয়" : esc(f);
+    return '<button type="button" class="chip' + (filter === f ? " active" : "") +
+      '" data-list-filter="' + esc(f) + '" aria-pressed="' + (filter === f) + '">' + label +
+      '<span class="count">' + bn(count) + "</span></button>";
+  }).join("");
+}
+function listRowHtml(c, i) {
+  var active = selected && selected.key === c.key;
+  var fav = favorites.has(c.key);
+  var logo = c.logoUrl
+    ? '<img class="list-logo" src="' + esc(c.logoUrl) + '" alt="" loading="lazy" decoding="async" fetchpriority="low" width="42" height="42" onerror="this.outerHTML=\'<span class=&quot;list-initials&quot; aria-hidden=&quot;true&quot;>' + esc(initials(c.name)) + '</span>\'">'
+    : '<span class="list-initials" aria-hidden="true">' + esc(initials(c.name)) + "</span>";
+  var badge = active
+    ? '<span class="tag live list-badge"><span class="live-dot"></span>চলছে</span>'
+    : c.working
+      ? '<span class="tag live list-badge"><span class="live-dot"></span>LIVE</span>'
+      : '<span class="tag down list-badge">বন্ধ হতে পারে</span>';
+  var sub = (c.nameBn ? c.nameBn + " · " : "") + (CATEGORY_BN[c.category] || "অন্যান্য");
+  return '<li class="list-item' + (active ? " active" : "") + '">' +
+    '<button type="button" class="list-row" data-pick="' + esc(c.key) + '" aria-label="' + esc(c.name) + ' লাইভ দেখুন"' +
+    (active ? ' aria-current="true"' : "") + ">" +
+    '<span class="list-num">' + bn(i + 1) + "</span>" + logo +
+    '<span class="list-main"><span class="list-name">' + esc(c.name) + "</span>" +
+    '<span class="list-sub">' + esc(sub) + "</span></span>" + badge + "</button>" +
+    '<button type="button" class="list-fav" data-fav="' + esc(c.key) + '" aria-pressed="' + fav +
+    '" aria-label="' + esc(c.name) + (fav ? " প্রিয় থেকে সরান" : " প্রিয়তে যোগ করুন") + '">' + starSvg(fav) + "</button></li>";
+}
+function renderList() {
+  var area = $("listArea");
+  if (!area) return;
+  renderListChips();
+  var vis = visibleChannels();
+  $("listCount").textContent = bn(vis.length) + "টি চ্যানেল";
+  if (vis.length === 0) {
+    var favEmpty = filter === "প্রিয়" && !search;
+    area.innerHTML = '<div class="empty"><p>' +
+      (favEmpty ? "এখনো কোনো প্রিয় চ্যানেল নেই" : "কোনো চ্যানেল পাওয়া যায়নি") + "</p><p>" +
+      (favEmpty ? "চ্যানেলের পাশের ★ চাপলেই এখানে জমা হবে।" : "অন্য নাম লিখে খুঁজে দেখুন।") + "</p></div>";
+  } else {
+    area.innerHTML = '<ul class="list-items">' +
+      vis.slice(0, listVisible).map(listRowHtml).join("") + "</ul>";
+  }
+  var more = $("listMoreRow");
+  if (listVisible < vis.length) {
+    more.hidden = false;
+    $("listMoreBtn").textContent = "আরও চ্যানেল দেখান (বাকি " + bn(vis.length - listVisible) + "টি)";
+  } else {
+    more.hidden = true;
+  }
+}
+function openList(opener) {
+  listReturnFocus = opener || null;
+  listVisible = 90;
+  $("listSearchInput").value = search;
+  $("listOverlay").hidden = false;
+  document.documentElement.style.overflow = "hidden";
+  renderList();
+  $("listOverlay").scrollTop = 0;
+  $("listCloseBtn").focus();
+}
+function closeList() {
+  $("listOverlay").hidden = true;
+  document.documentElement.style.overflow = "";
+  if (listReturnFocus && document.contains(listReturnFocus)) listReturnFocus.focus();
+  listReturnFocus = null;
+}
+
 $("nextServerBtn").addEventListener("click", function () {
   failOver("ধীর সার্ভার বাদ দিয়ে পরের সার্ভার চেষ্টা করা হচ্ছে।");
 });
@@ -2536,6 +2874,56 @@ function warmFromEvent(e) {
 }
 $("gridArea").addEventListener("pointerdown", warmFromEvent);
 $("gridArea").addEventListener("mouseover", warmFromEvent);
+
+$("listBtn").addEventListener("click", function () { openList($("listBtn")); });
+$("listFab").addEventListener("click", function () { openList($("listFab")); });
+$("listCloseBtn").addEventListener("click", closeList);
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && !$("listOverlay").hidden) closeList();
+});
+$("listSearchInput").addEventListener("input", function (e) {
+  search = e.target.value;
+  $("searchInput").value = search;
+  visibleCount = PAGE;
+  listVisible = 90;
+  renderGrid();
+  renderList();
+});
+$("listChips").addEventListener("click", function (e) {
+  var btn = e.target.closest("[data-list-filter]");
+  if (!btn) return;
+  filter = btn.getAttribute("data-list-filter");
+  visibleCount = PAGE;
+  listVisible = 90;
+  renderChips(); renderGrid(); renderList();
+  $("listOverlay").scrollTop = 0;
+});
+$("listArea").addEventListener("click", function (e) {
+  var favBtn = e.target.closest("[data-fav]");
+  if (favBtn) { toggleFavorite(favBtn.getAttribute("data-fav")); renderList(); return; }
+  var pickBtn = e.target.closest("[data-pick]");
+  if (pickBtn) {
+    var ch = byKey[pickBtn.getAttribute("data-pick")];
+    closeList();
+    pick(ch, true);
+  }
+});
+$("listArea").addEventListener("pointerdown", warmFromEvent);
+$("listArea").addEventListener("mouseover", warmFromEvent);
+$("listMoreBtn").addEventListener("click", function () {
+  listVisible += 90;
+  renderList();
+});
+if ("IntersectionObserver" in window) {
+  var listIo = new IntersectionObserver(function (entries) {
+    if (entries.some(function (en) { return en.isIntersecting; }) &&
+        !$("listOverlay").hidden && listVisible < visibleChannels().length) {
+      listVisible += 90;
+      renderList();
+    }
+  }, { root: $("listOverlay"), rootMargin: "600px" });
+  listIo.observe($("listSentinel"));
+}
 $("moreBtn").addEventListener("click", function () {
   visibleCount += PAGE;
   renderGrid();
@@ -2553,6 +2941,7 @@ if ("IntersectionObserver" in window) {
 
 /* ---------------- init ---------------- */
 $("headCounts").textContent = bn(workingCount) + "টি চ্যানেল এখন চলমান · মোট " + bn(channels.length) + "টি";
+$("listBtnCount").textContent = bn(channels.length);
 try {
   var asOf = new Date(GENERATED_AT).toLocaleString("bn-BD", {
     day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit"
